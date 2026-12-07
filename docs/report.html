@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><title>Document Intelligence - প্রজেক্ট রিপোর্ট ও ডকুমেন্টেশন</title>
+<style>
+@page{size:A4;margin:18mm 16mm}
+body{font-family:"Nirmala UI","Kalpurush",sans-serif;font-size:11.5pt;line-height:1.65;color:#1b1b1b}
+h1{font-size:23pt;margin:0 0 4px;color:#14365d}
+h2{font-size:15pt;color:#14365d;border-bottom:2px solid #14365d;padding-bottom:3px;margin-top:26px;page-break-after:avoid}
+h3{font-size:12.5pt;margin:16px 0 4px;color:#222;page-break-after:avoid}
+.sub{color:#555;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:10.5pt;page-break-inside:auto}
+tr{page-break-inside:avoid}
+th,td{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#e8eef6}
+code,pre{font-family:Consolas,monospace;font-size:9.5pt;background:#f3f3f3}
+code{padding:0 3px}
+pre{padding:8px;border:1px solid #ddd;white-space:pre-wrap}
+.note{background:#fff7e0;border-left:4px solid #e0a800;padding:8px 12px;margin:10px 0}
+.ok{color:#176b2c;font-weight:bold}.warn{color:#a35a00;font-weight:bold}
+ul{margin:4px 0 4px 18px;padding:0}
+</style></head><body>
+
+<h1>Document Intelligence</h1>
+<div class="sub">প্রজেক্ট রিপোর্ট ও ডকুমেন্টেশন · তারিখ: ০৬ ডিসেম্বর ২০২৬ · লোকেশন: <code>c:\xampp\htdocs\doc-intelligence</code></div>
+
+<h2>১. সারসংক্ষেপ</h2>
+<p>এটি একটি <b>invoice/receipt প্রসেসিং backend</b>। ব্যবহারকারী PDF, ছবি, Excel বা CSV upload করলে সিস্টেম লেখা পড়ে (প্রয়োজনে OCR করে), invoice-এর ফিল্ডগুলো বের করে, হিসাব যাচাই করে, ডাটাবেসে রাখে এবং search করার উপযোগী করে।</p>
+<div class="note"><b>গুরুত্বপূর্ণ নীতি:</b> সিস্টেম কোনো মান আন্দাজ বা হিসাব করে বসায় না। যা ডকুমেন্টে ছাপা নেই সেটা <code>null</code> থাকে, আর সন্দেহজনক মান <code>uncertain_fields</code> এ চিহ্নিত হয়ে মানুষের review-এর জন্য যায়।</div>
+
+<h2>২. এ পর্যন্ত যা হয়েছে</h2>
+<table>
+<tr><th>বিষয়</th><th>অবস্থা</th></tr>
+<tr><td>Backend (FastAPI) কোড, ১০টি module</td><td class="ok">আছে (মোট প্রায় ১,১০০ লাইন)</td></tr>
+<tr><td>Python virtual environment <code>.venv</code> ও dependency install</td><td class="ok">সম্পন্ন (Python 3.12)</td></tr>
+<tr><td>Backend test (pytest)</td><td class="ok">৭৫টি সবই pass</td></tr>
+<tr><td>Frontend test (Vitest)</td><td class="ok">২৩টি সবই pass</td></tr>
+<tr><td>ChromaDB embedding model (all-MiniLM-L6-v2, ৮৩MB) download</td><td class="ok">এই সেশনে সম্পন্ন</td></tr>
+<tr><td>Frontend (React + Vite)</td><td class="ok">তৈরি, build ও ব্রাউজারে যাচাই সম্পন্ন (console error নেই)</td></tr>
+<tr><td>OCR deadlock, CSV পার্সিং, নানা লেআউট ও বাংলা label</td><td class="ok">ঠিক ও উন্নত (বিস্তারিত ১৫ নং অংশে)</td></tr>
+<tr><td>Export (CSV/Excel), আসল ফাইল দেখা, line item সম্পাদনা</td><td class="ok">সম্পন্ন</td></tr>
+<tr><td>Alembic migration, Docker ফাইল, README</td><td class="ok">সম্পন্ন (Docker build এখনো চালিয়ে দেখা হয়নি, কারণ এই মেশিনে Docker নেই)</td></tr>
+<tr><td>Claude API দিয়ে আসল পরীক্ষা</td><td class="warn">বাকি: API key লাগবে; স্ক্রিপ্ট প্রস্তুত (১৬ নং অংশ)</td></tr>
+<tr><td>ডকুমেন্টেশন</td><td class="ok">এই PDF</td></tr>
+</table>
+<p><b>এই সেশনে যা করা হয়েছে:</b> React frontend তৈরি ও পরিমার্জন, OCR ও CSV bug ঠিক, বিভিন্ন ইনভয়েস লেআউট ও বাংলা label সমর্থন, export ও আসল ফাইল দেখা, line item সম্পাদনা, frontend test, database migration, Docker deploy ফাইল এবং এই ডকুমেন্টেশন।</p>
+
+<h2>৩. ফোল্ডার কাঠামো</h2>
+<pre>doc-intelligence/
+├─ backend/
+│  ├─ .env.example        কনফিগারেশনের নমুনা
+│  ├─ requirements.txt    dependency তালিকা
+│  ├─ app/
+│  │  ├─ main.py          API endpoint (FastAPI)
+│  │  ├─ pipeline.py      background প্রসেসিং
+│  │  ├─ parsers.py       PDF/ছবি/Excel/CSV পড়া
+│  │  ├─ ocr.py           RapidOCR দিয়ে OCR
+│  │  ├─ extraction.py    ফিল্ড বের করা (Claude / rules)
+│  │  ├─ validation.py    যাচাই ও duplicate ধরা
+│  │  ├─ search.py        ChromaDB semantic search
+│  │  ├─ exports.py       CSV / Excel export
+│  │  ├─ models.py        ডাটাবেস টেবিল
+│  │  ├─ db.py, config.py
+│  ├─ migrations/         Alembic (ডাটাবেস স্কিমা পরিবর্তনের ইতিহাস)
+│  ├─ scripts/check_claude.py   আসল Claude পরীক্ষার স্ক্রিপ্ট
+│  ├─ Dockerfile
+│  └─ tests/              conftest, test_api, test_extraction,
+│                         test_parsers, test_validation, test_ocr
+├─ frontend/              React অ্যাপ (Dockerfile + nginx.conf সহ)
+├─ docker-compose.yml
+├─ README.md
+└─ docs/                  এই রিপোর্ট</pre>
+
+<h2>৪. প্রসেসিং প্রবাহ (Pipeline)</h2>
+<ol>
+<li><b>Upload:</b> ফাইল নিয়ে নিরাপদ নামে (<code>uuid + extension</code>) <code>data/uploads</code> এ রাখা হয়। SHA-256 হিসাব হয়। সর্বোচ্চ সাইজ ৫০MB।</li>
+<li><b>Queue:</b> status <code>queued</code>; ২টি worker thread-এর pool কাজ নেয়।</li>
+<li><b>Parse:</b> ফাইলের আসল ধরন magic bytes দিয়ে যাচাই (নাম বদলানো/নষ্ট ফাইল ধরা পড়ে), তারপর লেখা বের করা।</li>
+<li><b>Extract:</b> API key থাকলে Claude, না থাকলে বা ব্যর্থ হলে rule-based।</li>
+<li><b>Validate:</b> হিসাব ও ফিল্ড যাচাই, duplicate খোঁজা।</li>
+<li><b>Index:</b> লেখা ChromaDB তে রাখা (semantic search-এর জন্য)।</li>
+<li><b>ফলাফল status:</b> সমস্যা না থাকলে <code>completed</code>, error/warning থাকলে <code>needs_review</code>, ব্যর্থ হলে <code>failed</code>।</li>
+</ol>
+<p>প্রতিটি ধাপ <code>processing_events</code> টেবিলে লগ হয়। সার্ভার crash করলে restart-এ <code>queued/processing</code> থাকা কাজ আবার queue-তে ওঠে।</p>
+
+<h2>৫. সমর্থিত ফাইল ও পড়ার পদ্ধতি</h2>
+<table>
+<tr><th>ফাইল</th><th>পদ্ধতি</th></tr>
+<tr><td>PDF (ডিজিটাল)</td><td>PyMuPDF দিয়ে সরাসরি টেক্সট</td></tr>
+<tr><td>PDF (স্ক্যান)</td><td>যে পাতায় ২০ অক্ষরের কম টেক্সট, সেটা ২০০ DPI-তে ছবি করে OCR</td></tr>
+<tr><td>JPG, PNG, TIFF</td><td>RapidOCR; ছোট/খারাপ ছবি ২–৩ গুণ বড় করে autocontrast; multi-page TIFF সমর্থিত</td></tr>
+<tr><td>XLSX, XLS</td><td>pandas; সব sheet পড়া হয়, খালি sheet এ warning</td></tr>
+<tr><td>CSV</td><td>delimiter স্বয়ংক্রিয়; encoding: utf-8, cp1252, latin-1 পরপর চেষ্টা</td></tr>
+</table>
+<p>নিরাপত্তা/মজবুতি: password-protected PDF, শূন্য পাতার PDF, নষ্ট ফাইল, বিশাল ছবি (decompression bomb, সীমা ১২ কোটি pixel) সবই পরিষ্কার error message দিয়ে <code>failed</code> হয়। OCR confidence ০.৬ এর নিচে হলে warning যোগ হয়।</p>
+
+<h2>৬. ফিল্ড extraction</h2>
+<p>বের করা ফিল্ড: <code>invoice_number, invoice_date, supplier_name, customer_name, subtotal, tax, total, currency, line_items</code> (প্রতিটিতে description, quantity, unit_price, amount) এবং <code>uncertain_fields</code>।</p>
+<h3>Claude মোড</h3>
+<ul><li>মডেল: <code>claude-opus-5-5</code> (কনফিগার করা যায়); output JSON schema দিয়ে বাঁধা।</li>
+<li>System prompt: মান হুবহু কপি করো, আন্দাজ/হিসাব করো না, না থাকলে null।</li>
+<li>লেখা ৪,০০,০০০ অক্ষরের বেশি হলে কেটে ফেলা হয় ও note যোগ হয়।</li>
+<li>Refusal, token-সীমা, নেটওয়ার্ক বা JSON ভুল হলে স্বয়ংক্রিয়ভাবে rules মোডে fallback ও warning।</li></ul>
+<h3>Rules মোড (API key ছাড়া)</h3>
+<ul><li>Regex দিয়ে invoice নম্বর, তারিখ, supplier/customer, subtotal/tax/total, line item।</li>
+<li><b>অস্পষ্ট তারিখ</b> (যেমন 03/04/2024) আন্দাজ করা হয় না; null + uncertain।</li>
+<li>শুধু <code>$</code> থাকলে currency অনিশ্চিত (USD/CAD/AUD হতে পারে); কোড বা €, £, ৳, ₹ থাকলে নির্দিষ্ট।</li>
+<li>Letterhead থেকে নেওয়া supplier নাম uncertain চিহ্নিত হয়।</li></ul>
+
+<h2>৭. Validation নিয়ম</h2>
+<table>
+<tr><th>কোড</th><th>মাত্রা</th><th>কখন</th></tr>
+<tr><td>missing_field</td><td>error/warning</td><td>invoice_number ও total না থাকলে error; বাকি আবশ্যিক ফিল্ডে warning</td></tr>
+<tr><td>uncertain_field</td><td>warning</td><td>কম নিশ্চিত ফিল্ড</td></tr>
+<tr><td>total_mismatch</td><td>error</td><td>subtotal + tax ≠ total (সহনশীলতা ০.০২)</td></tr>
+<tr><td>line_item_mismatch</td><td>error</td><td>quantity × unit_price ≠ amount</td></tr>
+<tr><td>items_subtotal_mismatch</td><td>error</td><td>line item যোগফল ≠ subtotal</td></tr>
+<tr><td>negative_amount / zero_total / tax_exceeds_subtotal</td><td>error/warning</td><td>ঋণাত্মক, শূন্য বা অস্বাভাবিক অঙ্ক</td></tr>
+<tr><td>future_date / implausible_date / invalid_date</td><td>warning/error</td><td>ভবিষ্যৎ, ২০০০ সালের আগের বা অবৈধ তারিখ</td></tr>
+<tr><td>invalid_currency</td><td>warning</td><td>পরিচিত ISO তালিকার বাইরে</td></tr>
+<tr><td>duplicate_invoice</td><td>error</td><td>একই invoice নম্বর (ও supplier) অন্য ডকুমেন্টে আছে</td></tr>
+<tr><td>no_line_items</td><td>info</td><td>line item পাওয়া যায়নি</td></tr>
+</table>
+
+<h2>৮. API reference (১৪টি endpoint)</h2>
+<p>সব <code>/api</code> endpoint-এ <code>APP_API_KEY</code> সেট থাকলে header <code>X-API-Key</code> লাগে। <code>/health</code> খোলা।</p>
+<table>
+<tr><th>Method ও path</th><th>কাজ</th></tr>
+<tr><td>GET /health</td><td>সার্ভার ঠিক আছে কিনা; <code>llm</code>: claude বা rules-only</td></tr>
+<tr><td>POST /api/documents</td><td>এক বা একাধিক ফাইল upload (202)। অসমর্থিত ধরন/বড় ফাইল ফাইল-ভিত্তিক error দেয়</td></tr>
+<tr><td>GET /api/documents</td><td>তালিকা + filter: <code>q, status, supplier, file_type, date_from, date_to, min_total, max_total, needs_review, limit, offset</code></td></tr>
+<tr><td>GET /api/documents/{id}</td><td>পূর্ণ বিবরণ: টেক্সট, extraction, issues, history</td></tr>
+<tr><td>GET /api/documents/{id}/file</td><td>আসল আপলোড করা ফাইল (inline, ব্রাউজারে PDF/ছবি দেখা যায়)</td></tr>
+<tr><td>GET /api/export?format=csv|xlsx</td><td>একই filter প্রয়োগ করে ফলাফল CSV বা Excel হিসেবে ডাউনলোড (Excel formula injection আটকানো)</td></tr>
+<tr><td>GET /api/documents/{id}/status</td><td>status ও প্রসেসিং ইতিহাস</td></tr>
+<tr><td>PATCH /api/documents/{id}/extraction</td><td>ফিল্ড হাতে সংশোধন; আবার validate হয়, <code>corrected=true</code></td></tr>
+<tr><td>POST /api/documents/{id}/reprocess</td><td>আবার প্রসেস (চলমান থাকলে 409)</td></tr>
+<tr><td>POST /api/documents/reprocess-failed</td><td>সব failed ডকুমেন্ট আবার queue-তে</td></tr>
+<tr><td>DELETE /api/documents/{id}</td><td>ফাইল, ডাটাবেস রেকর্ড ও search index মুছে ফেলা</td></tr>
+<tr><td>GET /api/search?q=&amp;mode=</td><td><code>semantic</code> (ডিফল্ট) বা <code>keyword</code>; semantic না চললে keyword-এ নেমে note দেয়</td></tr>
+<tr><td>POST /api/cross-verify</td><td>২+ ডকুমেন্টের (PDF↔PDF, PDF↔Excel) ফিল্ড ও line item যোগফল মেলানো; mismatch তালিকা ফেরত</td></tr>
+<tr><td>GET /api/stats</td><td>status অনুযায়ী ডকুমেন্ট সংখ্যা</td></tr>
+</table>
+
+<h2>৯. ডাটাবেস</h2>
+<table>
+<tr><th>টেবিল</th><th>মূল কলাম</th></tr>
+<tr><td>documents</td><td>filename, stored_path, file_type, sha256, status, error, page_count, ocr_used, extracted_text, attempts, processing_ms</td></tr>
+<tr><td>invoices</td><td>data (পূর্ণ JSON), uncertain_fields, source (claude/rules/manual), corrected, এবং filter-এর জন্য আলাদা কলাম: invoice_number, supplier_name, customer_name, invoice_date, total, currency</td></tr>
+<tr><td>validation_issues</td><td>code, severity, field, message</td></tr>
+<tr><td>processing_events</td><td>stage, message, created_at</td></tr>
+</table>
+<p>ডিফল্ট SQLite (<code>data/app.db</code>); PostgreSQL-এ যেতে <code>DATABASE_URL</code> বদলালেই হয়।</p>
+
+<h2>১০. কনফিগারেশন (<code>.env</code>)</h2>
+<table>
+<tr><th>চলক</th><th>অর্থ</th></tr>
+<tr><td>DATABASE_URL</td><td>ডিফল্ট <code>sqlite:///./data/app.db</code></td></tr>
+<tr><td>ANTHROPIC_API_KEY</td><td>খালি থাকলে rules-only; দিলে Claude extraction</td></tr>
+<tr><td>CLAUDE_MODEL</td><td>ডিফল্ট <code>claude-opus-5-5</code></td></tr>
+<tr><td>APP_API_KEY</td><td>দিলে সব /api কলে <code>X-API-Key</code> বাধ্যতামূলক</td></tr>
+<tr><td>CORS_ORIGINS</td><td>ডিফল্ট <code>http://localhost:3000</code></td></tr>
+<tr><td>অন্যান্য (config.py)</td><td>max_upload_mb=50, workers=2, max_llm_chars=400000, amount_tolerance=0.02</td></tr>
+</table>
+
+<h2>১১. চালানোর নিয়ম</h2>
+<pre># Backend (এই মেশিনে ৮০০০ পোর্ট অন্য অ্যাপ ব্যবহার করছে, তাই ৮০০১)
+cd c:\xampp\htdocs\doc-intelligence\backend
+copy .env.example .env
+.venv\Scripts\python.exe -m uvicorn app.main:app --port 8001
+
+# Frontend
+cd c:\xampp\htdocs\doc-intelligence\frontend
+npm install
+npm run dev          # http://localhost:3000
+
+# test চালানো
+cd ..\backend
+.venv\Scripts\python.exe -m pytest -q
+cd ..\frontend
+npm test
+
+# অথবা Docker দিয়ে (একটি কমান্ড) -> http://localhost:3000
+docker compose up --build</pre>
+<p>Swagger UI: <code>http://localhost:8001/docs</code>। প্রথমবার semantic search ব্যবহারে embedding model download লাগতে পারে (এই মেশিনে ইতিমধ্যে আছে)।</p>
+
+<h2>১২. Test কভারেজ (backend ৭৫ + frontend ২৩)</h2>
+<ul>
+<li><b>test_api (১৮):</b> (নতুন: আসল ফাইল ডাউনলোড, export ও filter, formula injection, line item সংশোধন, migration) PDF/ছবি/xlsx/csv end-to-end, নষ্ট ফাইল ও reprocess, অসমর্থিত/বড় ফাইল, path traversal, সংশোধন, duplicate, filter ও keyword search, cross-verify, 404/stats, API key।</li>
+<li><b>test_extraction (১০):</b> সব ফিল্ড, না-থাকা ফিল্ড null, অস্পষ্ট তারিখ, শুধু <code>$</code>, Claude path, refusal, fallback।</li>
+<li><b>test_ocr (১) ও test_parsers (১১):</b> ডিজিটাল/মাল্টিপেজ/স্ক্যান PDF, OCR, খারাপ মানের ছবি, multi-page TIFF, একাধিক sheet, CSV encoding, নষ্ট ফাইল, ফাঁকা ছবি।</li>
+<li><b>test_validation (৮):</b> পরিষ্কার invoice, missing, total/line mismatch, সহনশীলতা, ঋণাত্মক/ভবিষ্যৎ, uncertain, duplicate।</li>
+</ul>
+<div class="ok" style="margin:10px 0">সর্বশেষ run: backend ৭৫টির ৭৫টি pass (প্রায় ১ মিনিট), frontend ২৩টির ২৩টি pass। প্রথমবার চালালে ChromaDB-র ৮৩MB embedding model download হয়।</div>
+<ul><li><b>test_extraction (১৫):</b> নতুন ৫টি লেআউট (amount due, tax invoice, বাংলা, ইউরোপীয় সংখ্যা, রসিদ) ও তারিখ-নীতি।</li>
+<li><b>Frontend (১৭):</b> থিম (Auto/হাতে বদল/মনে রাখা), summary কার্ড, টাকার ফরম্যাট, line item রূপান্তর, সংশোধন ফর্ম (শুধু বদলানো ফিল্ড যায়, ভুল সংখ্যা আটকায়), তালিকা ও ফাঁকা অবস্থা।</li></ul>
+
+<h2>১৩. সীমাবদ্ধতা ও বাকি কাজ</h2>
+<ul>
+<li>Background job in-process thread pool; বড় পরিসরে Celery/RQ-র মতো আলাদা queue দরকার হতে পারে।</li>
+<li>Rules মোড ইংরেজি ও প্রধান বাংলা label বোঝে। স্ক্যান করা বাংলা লেখা OCR পড়তে পারে না (RapidOCR-এর ডিফল্ট মডেল ইংরেজি/চীনা); ডিজিটাল বাংলা PDF/Excel ঠিক পড়ে।</li>
+<li>Semantic search প্রতি ডকুমেন্টের প্রথম ৮,০০০ অক্ষর index করে।</li>
+<li>Login/user ব্যবস্থা নেই; শুধু একটি shared API key।</li>
+<li>একটিই admin অ্যাকাউন্ট; একাধিক ব্যবহারকারী বা role (যেমন শুধু-দেখা) নেই।</li>
+</ul>
+<li>Docker ফাইল এই মেশিনে চালিয়ে যাচাই করা যায়নি (Docker নেই)।</li>
+<li>Background job in-process; একটির বেশি backend process চালানো যাবে না।</li>
+</ul>
+<p><b>প্রস্তাবিত পরের ধাপ:</b> আসল Claude API দিয়ে পরীক্ষা (১৬ নং অংশ), আপনার আসল ইনভয়েস দিয়ে যাচাই, প্রয়োজনে ব্যবহারকারী-ভিত্তিক login।</p>
+<ul>
+
+<h2>১৪. Frontend (React)</h2>
+<p>অবস্থান: <code>frontend/</code> · টেকনোলজি: React 18 + Vite, অতিরিক্ত কোনো library নেই। Dark mode ও মোবাইল/ছোট স্ক্রিনে responsive।</p>
+<table>
+<tr><th>অংশ</th><th>কাজ</th></tr>
+<tr><td>Dashboard</td><td>মোট, Completed, Needs review, Processing, Failed সংখ্যা। কাজ চলাকালীন প্রতি ২ সেকেন্ডে নিজে হালনাগাদ হয়।</td></tr>
+<tr><td>Upload</td><td>Drag-and-drop বা ক্লিক; একসাথে অনেক ফাইল; ভুল ফাইলের error আলাদা করে দেখায়।</td></tr>
+<tr><td>Document list</td><td>Keyword ও semantic search, filter (status, supplier, তারিখ, total), pagination, "Retry all failed"।</td></tr>
+<tr><td>Detail panel</td><td>Extract করা ফিল্ড সম্পাদনা ও সংরক্ষণ (সন্দেহজনক ফিল্ড হলুদ, error-ওয়ালা লাল), line items, validation issue, history, extracted text, Reprocess ও Delete (নিশ্চিতকরণ সহ)।</td></tr>
+<tr><td>Cross-verify</td><td>দুই বা বেশি document বেছে মিলিয়ে দেখা; mismatch ফিল্ড ও মান পাশাপাশি।</td></tr>
+<tr><td>Line item সম্পাদনা</td><td>সারি যোগ, মোছা ও ঘর বদলানো; ভুল সংখ্যা আটকায়; শুধু পরিবর্তিত অংশ সার্ভারে যায় ও আবার validate হয়।</td></tr>
+<tr><td>আসল ফাইল</td><td>"View original" বোতামে নতুন ট্যাবে মূল PDF/ছবি খোলে।</td></tr>
+<tr><td>Export</td><td>তালিকার বর্তমান search ও filter অনুযায়ী CSV বা Excel ডাউনলোড।</td></tr>
+<tr><td>Day/Night মোড</td><td>ডিফল্ট <b>Auto</b>: ডিভাইসের দিন/রাত সেটিং অনুযায়ী নিজে বদলায় (চলতি অবস্থাতেও)। হেডারের সুইচে ইউজার Light বা Dark বেছে নিতে পারেন; পছন্দ মনে থাকে। পেজ লোডের আগেই থিম বসে, তাই সাদা ঝলক নেই।</td></tr>
+<tr><td>হোম পেজ</td><td>স্থির হেডার, আইকনসহ summary কার্ড (ক্লিক করলে তালিকা সেই status-এ ফিল্টার হয়), খালি অবস্থায় ৩ ধাপের শুরুর গাইড, loading skeleton, API key ছোট পপআপে।</td></tr>
+<tr><td>Toast বার্তা</td><td>সফল ও ব্যর্থ — দুই ক্ষেত্রেই কোণায় বার্তা আসে।</td></tr>
+</table>
+<h3>কোড কাঠামো (পুনর্ব্যবহারযোগ্য অংশ)</h3>
+<pre>src/
+├─ api.js                 একটাই request() ফাংশন; সব endpoint এর ওপর
+├─ hooks.js               useAction (busy + error toast), useDebounced
+├─ ui.jsx                 StatusBadge, Severity, Empty, Spinner, Toast, ফরম্যাট ফাংশন
+├─ App.jsx                layout, dashboard, polling
+└─ components/
+   ├─ Upload.jsx  DocList.jsx  DocDetail.jsx
+   ├─ ExtractionForm.jsx  (সম্পাদনার ফর্ম, FIELDS তালিকা থেকে তৈরি)
+   └─ CrossVerify.jsx</pre>
+<p>কনফিগারেশন: <code>frontend/.env</code> এ <code>VITE_API_URL</code> (এখন <code>http://localhost:8001</code>)। Backend-এ <code>APP_API_KEY</code> থাকলে header-এর box-এ key দিলে <code>X-API-Key</code> যায়।</p>
+
+<h2>১৫. এই সেশনে ঠিক করা সমস্যা</h2>
+<table>
+<tr><th>সমস্যা</th><th>কারণ</th><th>সমাধান</th></tr>
+<tr><td><b>ছবি upload করলে OCR চিরকাল আটকে থাকত</b> (deadlock)</td><td><code>app/ocr.py</code> এ একই non-reentrant lock দুবার নেওয়া হতো: inference-এর সময় ও engine তৈরির সময়।</td><td>দুটি আলাদা lock: <code>_init_lock</code> ও <code>_infer_lock</code>। Regression test: <code>tests/test_ocr.py</code>।</td></tr>
+<tr><td><b>CSV থেকে invoice নম্বর, customer, line item বের হতো না</b></td><td>pandas delimiter অনুমানে ফাঁকা স্থানকে বিভাজক ধরত, আর অসমান কলামের সারি চুপচাপ বাদ দিত।</td><td><code>csv</code> module দিয়ে শুধু <code>, ; tab |</code> বিভাজক ধরে পড়া; কোনো সারি বাদ যায় না। Regression test যোগ।</td></tr>
+<tr><td><b>ইউরোপীয় সংখ্যা (<code>1.250,00</code>) থেকে মোট শূন্য আসত</b> (নীরবে ভুল ডাটা)</td><td>কমা মুছে ফেলা হতো, ফলে <code>1.25000</code> বা ভুল মান।</td><td>দশমিক-কমা চেনা হয়: <code>1.250,00 → 1250.00</code>। Test যোগ।</td></tr>
+<tr><td>নানা লেআউটে ফিল্ড মিস: <code>Amount Due</code>, <code>Date of issue</code>, <code>Receipt No</code>, <code>Inv. No</code>, রসিদের তারিখহীন label, বাংলা label ও সংখ্যা</td><td>Regex শুধু একটি নির্দিষ্ট লেআউট ধরত; "TAX INVOICE" শিরোনামকে কর-লাইন ধরে নিত।</td><td>এখন যে লাইনে আসলেই সংখ্যা আছে সেটাই নেওয়া হয়। অস্পষ্ট তারিখ আগের মতোই আন্দাজ না করে null ও uncertain।</td></tr>
+<tr><td><b>ডিজিটাল PDF-এর টেবিল থেকে total ও line item আসত না</b> (sample পরীক্ষায় ধরা পড়েছে)</td><td>PyMuPDF টেবিলের প্রতিটি ঘর আলাদা লাইনে দেয়: <code>Total</code> এক লাইনে, <code>170.50</code> পরের লাইনে। তাই label ও মান আলাদা হয়ে যেত।</td><td>শব্দের অবস্থান থেকে চোখে-দেখা সারি গড়া হয় (<code>Total&nbsp;&nbsp;170.50</code>)। Test যোগ।</td></tr>
+<tr><td>Chrome-ছাপা বাংলা PDF-এর ভাঙা টেক্সট (<code>ক্রে তা</code>, <code>ভ্যাাট</code>)</td><td>ফন্ট-encoding-এর কারণে শব্দ টুকরো হয় ও ম-কার/া-কার দ্বিগুণ হয়।</td><td>মাপা তথ্যের ভিত্তিতে (স্পেস ০.২১, টুকরো-জোড় ০.৮৪, কলাম ৩.৭+) বাংলা টুকরো জোড়া ও দ্বিগুণ চিহ্ন একটি করা হয়।</td></tr>
+<tr><td>OCR-এ একটি সংখ্যা মিস হলে পুরো সারি বাদ</td><td>Line item regex পরিমাণ চাইত।</td><td>পরিমাণ ছাড়া সারি রাখা হয় (পরিমাণ <code>null</code>, আন্দাজ নয়)। MwSt/USt/TVA/IVA ও <code>Rechnung Nr</code> label যোগ।</td></tr>
+<tr><td>Frontend-এর অসীম render loop-এর ঝুঁকি</td><td>Debounce hook-এ প্রতি render-এ নতুন object পাঠানো হচ্ছিল।</td><td>শুধু search টেক্সট debounce করা হয়।</td></tr>
+</table>
+
+<h2>১৬. ডেটাবেস migration, Docker ও Claude পরীক্ষা</h2>
+<h3>Alembic</h3>
+<p><code>app/models.py</code> বদলে <code>python -m alembic revision --autogenerate -m "বিবরণ"</code> চালালে নতুন migration তৈরি হয়। অ্যাপ চালু হলে নিজে <code>upgrade head</code> চালায়। আগের সংস্করণে তৈরি ডাটাবেস (যেমন এই মেশিনের) নষ্ট হয় না, শুধু baseline চিহ্নিত (stamp) হয়। এটি test করা আছে।</p>
+<h3>Docker</h3>
+<p><code>docker compose up --build</code> চালালে দুটি container ওঠে: backend (একটিই process) ও nginx (UI পরিবেশন করে এবং <code>/api</code> backend-এ পাঠায়)। একই origin বলে CORS লাগে না। ডাটা <code>docintel-data</code> volume-এ থাকে। <b>সতর্কতা:</b> এই মেশিনে Docker না থাকায় image build করে দেখা হয়নি; তবে same-origin মোডে frontend build, compose ফাইলের বৈধতা ও ফাইলের যুক্তি যাচাই করা হয়েছে। প্রথম build-এ কোনো ছোট সমস্যা এলে জানাবেন।</p>
+<h3>আসল Claude পরীক্ষা (API key দরকার)</h3>
+<pre>1. backend\.env এ লিখুন:  ANTHROPIC_API_KEY=sk-ant-...
+2. cd backend
+3. .venv\Scripts\python scripts\check_claude.py</pre>
+<p>স্ক্রিপ্ট ৪টি নমুনা ইনভয়েস Claude ও rules দিয়ে পাশাপাশি চালিয়ে পার্থক্য (<code>≠</code>), uncertain ফিল্ড ও validation ফল দেখায়। চারটির একটি "ফিল্ড না থাকলে null থাকে কিনা" যাচাই করে। Key বসানোর পর backend আবার চালু করলেই UI-তে "AI extraction: Claude" দেখাবে।</p>
+
+<h2>১৭. পরীক্ষার নমুনা ফাইল (sample-invoices)</h2>
+<p>অবস্থান: <code>c:\xampp\htdocs\doc-intelligence\sample-invoices</code> (২০টি ফাইল + <code>README.txt</code>)। আবার বানাতে: <code>cd backend</code> তারপর <code>.venv\Scripts\python scripts\make_samples.py</code>। সব ফাইল একসাথে আপলোড করে নিচের প্রত্যাশার সাথে মেলান।</p>
+<table>
+<tr><th>ফাইল</th><th>প্রত্যাশিত ফল (যাচাই করা)</th></tr>
+<tr><td>01 clean_invoice.pdf</td><td>Completed; মোট 170.50 USD, ৩টি line item</td></tr>
+<tr><td>02 total_mismatch.pdf</td><td>Needs review: total_mismatch (199 ছাপা)</td></tr>
+<tr><td>03 line_item_math_error.pdf</td><td>Needs review: line_item_mismatch</td></tr>
+<tr><td>04 duplicate_of_01.pdf</td><td>Needs review: duplicate_invoice</td></tr>
+<tr><td>05 missing_fields.pdf</td><td>Needs review: invoice নম্বর নেই</td></tr>
+<tr><td>06 ambiguous_date_and_dollar.pdf</td><td>তারিখ 03/04/2024 আন্দাজ করা হয় না (ফাঁকা), <code>$</code> মুদ্রা uncertain</td></tr>
+<tr><td>07 european_format.pdf</td><td>Completed; 1.487,50 → 1487.50 EUR, <code>Rechnung Nr</code></td></tr>
+<tr><td>08 bangla_invoice.pdf</td><td>Completed; চালান ১০০১, মোট 8210 BDT</td></tr>
+<tr><td>09 amount_due_layout.pdf</td><td>Completed; "Amount Due" থেকে মোট</td></tr>
+<tr><td>10 scanned_invoice.png</td><td>OCR; Completed; SCAN-2001, ৩টি line item</td></tr>
+<tr><td>11 low_quality_photo.jpg</td><td>ছোট ও ঝাপসা ছবি; মোট পড়া যায়, line item নাও আসতে পারে</td></tr>
+<tr><td>12 scanned_pdf_no_text_layer.pdf</td><td>OCR; কখনো একটি সারি মিস করে, তখন "line items sum ≠ subtotal" সতর্কতা আসে (নিরাপত্তা-জাল কাজ করছে)</td></tr>
+<tr><td>13 xlsx, 14 csv</td><td>Completed</td></tr>
+<tr><td>15a pdf + 15b xlsx</td><td>Cross-verify: total 132 বনাম 135 অমিল; 15b duplicate চিহ্নিত (ইচ্ছাকৃত)</td></tr>
+<tr><td>16–18</td><td>Failed, স্পষ্ট বার্তা সহ: নষ্ট ফাইল, নাম-বদলানো ফাইল, password দেওয়া PDF</td></tr>
+<tr><td>19 blank_page.pdf</td><td>Needs review: কিছুই পাওয়া যায়নি</td></tr>
+<tr><td>20 not_supported.txt</td><td>আপলোডেই প্রত্যাখ্যাত</td></tr>
+</table>
+<p><b>জানা সীমা:</b> একই invoice নম্বরের দুটি ফাইল ঠিক একই মুহূর্তে (দুই worker-এ) প্রসেস হলে duplicate চেক একে অপরকে নাও দেখতে পারে। পরে আপলোড হওয়াটি ঠিক ধরা পড়ে।</p>
+
+<h2>১৮. Admin login</h2>
+<table>
+<tr><th>বিষয়</th><th>বিবরণ</th></tr>
+<tr><td>চালু করা</td><td><code>backend\.env</code>-এ <code>ADMIN_USERNAME</code> ও <code>ADMIN_PASSWORD</code> দিলে চালু। উদাহরণ ফাইলে <code>admin</code> / <code>admin123</code>। <b>আসল ব্যবহারের আগে বদলাতে হবে।</b> পাসওয়ার্ড খালি রাখলে আগের মতো খোলা (লোকাল ডেমোর জন্য)।</td></tr>
+<tr><td>অ্যাকাউন্ট</td><td>প্রথম চালুতে ডাটাবেসে তৈরি হয়; পরে <code>.env</code> বদলালে বিদ্যমান পাসওয়ার্ড মুছে যায় না। পাসওয়ার্ড শুধু scrypt hash হিসেবে থাকে।</td></tr>
+<tr><td>সাইন-ইন</td><td>১২ ঘণ্টার সই-করা টোকেন; মেয়াদ শেষ বা নকল টোকেনে আবার সাইন-ইন পাতা আসে, "Your session has ended" জানিয়ে।</td></tr>
+<tr><td>নিরাপত্তা</td><td>৫ বার ভুল পাসওয়ার্ডে ৫ মিনিট বন্ধ (সঠিক পাসওয়ার্ডও তখন নেওয়া হয় না); ভুল ইউজারনেম ও ভুল পাসওয়ার্ডের বার্তা একই; নতুন পাসওয়ার্ড কমপক্ষে ৮ অক্ষর।</td></tr>
+<tr><td>UI</td><td>সাইন-ইন পাতা (light/dark সহ), হেডারে অ্যাকাউন্ট মেনু: পাসওয়ার্ড বদল ও Sign out।</td></tr>
+<tr><td>স্ক্রিপ্টের জন্য</td><td><code>APP_API_KEY</code> (header <code>X-API-Key</code>) আগের মতোই কাজ করে।</td></tr>
+<tr><td>সীমা</td><td>একটি admin, কোনো role নেই। টোকেন ব্রাউজারের localStorage-এ থাকে (XSS হলে চুরি হতে পারে); বড় পরিসরে httpOnly cookie ও HTTPS বাঞ্ছনীয়। HTTPS ছাড়া পাসওয়ার্ড নেটওয়ার্কে খোলা থাকে।</td></tr>
+</table>
+
+<h2>১৮. ডকুমেন্ট তালিকা: Load more, মোছা, Clear all</h2>
+<ul>
+<li><b>সার্চ API-তে:</b> লেখা থামার পর একটিমাত্র অনুরোধ যায় (<code>GET /api/documents?q=…</code>); Semantic টিক দিলে <code>GET /api/search</code>। প্রকৃত browser-এ network ধরে যাচাই করা হয়েছে: "acme" লেখার সময় ৪টি অক্ষরে একটিই অনুরোধ।</li>
+<li><b>Load more:</b> প্রথমে ২০টি; বোতাম চাপলে server থেকে পরের ২০টি (সর্বোচ্চ ৫০০; semantic-এ ৫০)। নিচে "Showing X of Y"।</li>
+<li><b>একটি মোছা:</b> প্রতিটি সারিতে বিন আইকন → নিশ্চিতকরণ dialog → মুছলে ফাইল, তথ্য, সমস্যা ও search entry সব যায়।</li>
+<li><b>Clear all:</b> dialog-এ <code>DELETE</code> বড় হাতের অক্ষরে লিখলে তবেই বোতাম চালু। API: <code>DELETE /api/documents?confirm=true</code> (confirm ছাড়া ৪০০)।</li>
+<li>প্রসেস চলাকালীন ডকুমেন্ট মুছলেও worker crash করে না।</li>
+<li>Test: backend ৭৭টি, frontend ৩০টি সবই pass। Browser-এ dialog খুলে বাতিল করে দেখা হয়েছে; আসল ডেটা মোছা হয়নি।</li>
+</ul>
+</body></html>

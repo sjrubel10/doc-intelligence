@@ -1,0 +1,10 @@
+Invoice No,CSV-4001
+Invoice Date,2024-06-10
+From,Csv Traders
+Bill To,Alpha LLC
+Currency,GBP
+Pen,10,1.50,15.00
+Paper,2,6.00,12.00
+Subtotal,,,27.00
+Tax (20%),,,5.40
+Total,,,32.40

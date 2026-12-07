@@ -1,0 +1,12 @@
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+.env
+
+.claude/
+sample-invoices/_*
+prof*/

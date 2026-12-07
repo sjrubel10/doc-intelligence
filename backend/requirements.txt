@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+python-multipart
+sqlalchemy
+psycopg[binary]
+pydantic-settings
+pymupdf
+pandas
+openpyxl
+xlrd
+pillow
+rapidocr-onnxruntime
+chromadb
+anthropic
+pytest
+httpx
+alembic
