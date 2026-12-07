@@ -1,0 +1,15 @@
+INVOICE,,,
+From: Kestrel Office Goods,,,
+Invoice No: INV-2024064,,,
+"Dated: February 01, 2025",,,
+Buyer: Rupali Stores,,,
+Currency: BDT,,,
+Description,Qty,Unit price,Amount
+Toner cartridge,10,4.50,45.00
+Office chair,3,4.50,13.50
+Steel bracket,8,"1,250.00","10,000.00"
+Desk lamp,12,25.00,300.00
+Cotton roll,3,480.00,"1,440.00"
+,,Subtotal,"11,798.50"
+,,VAT,589.93
+,,Invoice Total,"12,388.43"

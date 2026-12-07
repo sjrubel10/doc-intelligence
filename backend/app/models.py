@@ -31,6 +31,11 @@ class Document(Base):
     extracted_text: Mapped[str | None] = mapped_column(Text)
     attempts: Mapped[int] = mapped_column(Integer, default=0)
     processing_ms: Mapped[int | None] = mapped_column(Integer)
+    # A file holding several invoices becomes several documents: same batch_id (= id of part 1), part 1..n.
+    batch_id: Mapped[str | None] = mapped_column(String(32), index=True)
+    part: Mapped[int | None] = mapped_column(Integer)
+    part_label: Mapped[str | None] = mapped_column(String(100))
+    pages_done: Mapped[int | None] = mapped_column(Integer)  # progress while a long document is read
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
 

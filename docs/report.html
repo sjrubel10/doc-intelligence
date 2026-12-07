@@ -37,11 +37,11 @@ ul{margin:4px 0 4px 18px;padding:0}
 <tr><td>Frontend (React + Vite)</td><td class="ok">তৈরি, build ও ব্রাউজারে যাচাই সম্পন্ন (console error নেই)</td></tr>
 <tr><td>OCR deadlock, CSV পার্সিং, নানা লেআউট ও বাংলা label</td><td class="ok">ঠিক ও উন্নত (বিস্তারিত ১৫ নং অংশে)</td></tr>
 <tr><td>Export (CSV/Excel), আসল ফাইল দেখা, line item সম্পাদনা</td><td class="ok">সম্পন্ন</td></tr>
-<tr><td>Alembic migration, Docker ফাইল, README</td><td class="ok">সম্পন্ন (Docker build এখনো চালিয়ে দেখা হয়নি, কারণ এই মেশিনে Docker নেই)</td></tr>
+<tr><td>Alembic migration, README</td><td class="ok">সম্পন্ন</td></tr>
 <tr><td>Claude API দিয়ে আসল পরীক্ষা</td><td class="warn">বাকি: API key লাগবে; স্ক্রিপ্ট প্রস্তুত (১৬ নং অংশ)</td></tr>
 <tr><td>ডকুমেন্টেশন</td><td class="ok">এই PDF</td></tr>
 </table>
-<p><b>এই সেশনে যা করা হয়েছে:</b> React frontend তৈরি ও পরিমার্জন, OCR ও CSV bug ঠিক, বিভিন্ন ইনভয়েস লেআউট ও বাংলা label সমর্থন, export ও আসল ফাইল দেখা, line item সম্পাদনা, frontend test, database migration, Docker deploy ফাইল এবং এই ডকুমেন্টেশন।</p>
+<p><b>এই সেশনে যা করা হয়েছে:</b> React frontend তৈরি ও পরিমার্জন, OCR ও CSV bug ঠিক, বিভিন্ন ইনভয়েস লেআউট ও বাংলা label সমর্থন, export ও আসল ফাইল দেখা, line item সম্পাদনা, frontend test, database migration এবং এই ডকুমেন্টেশন।</p>
 
 <h2>৩. ফোল্ডার কাঠামো</h2>
 <pre>doc-intelligence/
@@ -61,11 +61,9 @@ ul{margin:4px 0 4px 18px;padding:0}
 │  │  ├─ db.py, config.py
 │  ├─ migrations/         Alembic (ডাটাবেস স্কিমা পরিবর্তনের ইতিহাস)
 │  ├─ scripts/check_claude.py   আসল Claude পরীক্ষার স্ক্রিপ্ট
-│  ├─ Dockerfile
 │  └─ tests/              conftest, test_api, test_extraction,
 │                         test_parsers, test_validation, test_ocr
-├─ frontend/              React অ্যাপ (Dockerfile + nginx.conf সহ)
-├─ docker-compose.yml
+├─ frontend/              React অ্যাপ
 ├─ README.md
 └─ docs/                  এই রিপোর্ট</pre>
 
@@ -176,10 +174,7 @@ npm run dev          # http://localhost:3000
 cd ..\backend
 .venv\Scripts\python.exe -m pytest -q
 cd ..\frontend
-npm test
-
-# অথবা Docker দিয়ে (একটি কমান্ড) -> http://localhost:3000
-docker compose up --build</pre>
+npm test</pre>
 <p>Swagger UI: <code>http://localhost:8001/docs</code>। প্রথমবার semantic search ব্যবহারে embedding model download লাগতে পারে (এই মেশিনে ইতিমধ্যে আছে)।</p>
 
 <h2>১২. Test কভারেজ (backend ৭৫ + frontend ২৩)</h2>
@@ -201,7 +196,6 @@ docker compose up --build</pre>
 <li>Login/user ব্যবস্থা নেই; শুধু একটি shared API key।</li>
 <li>একটিই admin অ্যাকাউন্ট; একাধিক ব্যবহারকারী বা role (যেমন শুধু-দেখা) নেই।</li>
 </ul>
-<li>Docker ফাইল এই মেশিনে চালিয়ে যাচাই করা যায়নি (Docker নেই)।</li>
 <li>Background job in-process; একটির বেশি backend process চালানো যাবে না।</li>
 </ul>
 <p><b>প্রস্তাবিত পরের ধাপ:</b> আসল Claude API দিয়ে পরীক্ষা (১৬ নং অংশ), আপনার আসল ইনভয়েস দিয়ে যাচাই, প্রয়োজনে ব্যবহারকারী-ভিত্তিক login।</p>
@@ -248,11 +242,9 @@ docker compose up --build</pre>
 <tr><td>Frontend-এর অসীম render loop-এর ঝুঁকি</td><td>Debounce hook-এ প্রতি render-এ নতুন object পাঠানো হচ্ছিল।</td><td>শুধু search টেক্সট debounce করা হয়।</td></tr>
 </table>
 
-<h2>১৬. ডেটাবেস migration, Docker ও Claude পরীক্ষা</h2>
+<h2>১৬. ডেটাবেস migration ও Claude পরীক্ষা</h2>
 <h3>Alembic</h3>
 <p><code>app/models.py</code> বদলে <code>python -m alembic revision --autogenerate -m "বিবরণ"</code> চালালে নতুন migration তৈরি হয়। অ্যাপ চালু হলে নিজে <code>upgrade head</code> চালায়। আগের সংস্করণে তৈরি ডাটাবেস (যেমন এই মেশিনের) নষ্ট হয় না, শুধু baseline চিহ্নিত (stamp) হয়। এটি test করা আছে।</p>
-<h3>Docker</h3>
-<p><code>docker compose up --build</code> চালালে দুটি container ওঠে: backend (একটিই process) ও nginx (UI পরিবেশন করে এবং <code>/api</code> backend-এ পাঠায়)। একই origin বলে CORS লাগে না। ডাটা <code>docintel-data</code> volume-এ থাকে। <b>সতর্কতা:</b> এই মেশিনে Docker না থাকায় image build করে দেখা হয়নি; তবে same-origin মোডে frontend build, compose ফাইলের বৈধতা ও ফাইলের যুক্তি যাচাই করা হয়েছে। প্রথম build-এ কোনো ছোট সমস্যা এলে জানাবেন।</p>
 <h3>আসল Claude পরীক্ষা (API key দরকার)</h3>
 <pre>1. backend\.env এ লিখুন:  ANTHROPIC_API_KEY=sk-ant-...
 2. cd backend

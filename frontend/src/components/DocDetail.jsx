@@ -39,7 +39,7 @@ export default function DocDetail({ id, tick, onChanged, onDeleted }) {
         <div className="min0">
           <h2 className="ellipsis" title={doc.filename}>{doc.filename}</h2>
           <div className="muted">
-            {doc.file_type?.toUpperCase()} · {doc.page_count ?? "?"} page(s){doc.ocr_used && " · OCR"} · {doc.processing_ms != null ? `${doc.processing_ms} ms` : "—"}
+            {doc.file_type?.toUpperCase()} · {doc.page_count ?? "?"} page(s){doc.part_label && ` · this invoice: ${doc.part_label}`}{doc.ocr_used && " · OCR"} · {doc.processing_ms != null ? `${doc.processing_ms} ms` : "—"}
             {inv && ` · ${inv.source}${inv.corrected ? " · corrected by you" : ""}`}
           </div>
         </div>
@@ -47,6 +47,12 @@ export default function DocDetail({ id, tick, onChanged, onDeleted }) {
       </div>
 
       {doc.error && <div className="hint bad">{doc.error}</div>}
+      {inProgress && doc.pages_done != null && (
+        <div className="hint">
+          Reading page {doc.pages_done} of {doc.page_count}
+          <progress max={doc.page_count} value={doc.pages_done} aria-label="Pages read" />
+        </div>
+      )}
 
       {inv && (
         <section>

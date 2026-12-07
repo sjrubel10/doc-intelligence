@@ -10,9 +10,9 @@ from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy import func, or_, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
-from . import auth, exports, extraction, pipeline, search
+from . import auth, crossverify, exports, extraction, pipeline, search
 from .config import settings
 from .db import SessionLocal, init_db
 from .models import Document, Invoice
@@ -46,6 +46,7 @@ def doc_summary(d: Document) -> dict:
         "id": d.id, "filename": d.filename, "file_type": d.file_type, "status": d.status, "error": d.error,
         "page_count": d.page_count, "ocr_used": d.ocr_used, "processing_ms": d.processing_ms, "attempts": d.attempts,
         "created_at": d.created_at, "updated_at": d.updated_at,
+        "batch_id": d.batch_id, "part": d.part, "part_label": d.part_label, "pages_done": d.pages_done,
         "invoice_number": inv.invoice_number if inv else None, "supplier_name": inv.supplier_name if inv else None,
         "total": inv.total if inv else None, "currency": inv.currency if inv else None,
         "issue_count": len(d.issues),
@@ -139,12 +140,13 @@ def _filtered(q, status, supplier, file_type, date_from, date_to, min_total, max
 def list_documents(
     q: str | None = None, status: str | None = None, supplier: str | None = None, file_type: str | None = None,
     date_from: str | None = None, date_to: str | None = None, min_total: float | None = None, max_total: float | None = None,
-    needs_review: bool | None = None, limit: int = Query(50, le=500), offset: int = 0, db: Session = Depends(get_db),
+    needs_review: bool | None = None, limit: int = Query(50, le=2000), offset: int = 0, db: Session = Depends(get_db),
 ):
     """Keyword search + filters."""
     stmt = _filtered(q, status, supplier, file_type, date_from, date_to, min_total, max_total, needs_review)
     total = db.scalar(select(func.count()).select_from(stmt.subquery()))
-    rows = db.scalars(stmt.order_by(Document.created_at.desc()).limit(limit).offset(offset)).all()
+    page = stmt.options(selectinload(Document.invoice), selectinload(Document.issues)).order_by(Document.created_at.desc(), Document.part)
+    rows = db.scalars(page.limit(limit).offset(offset)).all()
     return {"total": total, "items": [doc_summary(d) for d in rows]}
 
 
@@ -157,7 +159,7 @@ def export_documents(
 ):
     """Download the filtered invoices (one row per document) as CSV or Excel."""
     stmt = _filtered(q, status, supplier, file_type, date_from, date_to, min_total, max_total, needs_review)
-    docs = db.scalars(stmt.order_by(Document.created_at.desc())).all()
+    docs = db.scalars(stmt.options(selectinload(Document.invoice), selectinload(Document.issues)).order_by(Document.created_at.desc(), Document.part)).all()
     body, media, ext = exports.build(docs, format)
     return Response(body, media_type=media, headers={"Content-Disposition": f'attachment; filename="invoices.{ext}"'})
 
@@ -248,7 +250,9 @@ def delete_all_documents(confirm: bool = Query(False), db: Session = Depends(get
 @api.delete("/documents/{doc_id}", status_code=204)
 def delete_document(doc_id: str, db: Session = Depends(get_db)):
     d = _get(db, doc_id)
-    Path(d.stored_path).unlink(missing_ok=True)
+    # Invoices split from one file share it: remove the file only with the last of them.
+    if not db.scalar(select(func.count()).where(Document.stored_path == d.stored_path, Document.id != d.id)):
+        Path(d.stored_path).unlink(missing_ok=True)
     search.remove_document(d.id)
     db.delete(d)
     db.commit()
@@ -280,20 +284,42 @@ def cross_verify(body: CrossVerify, db: Session = Depends(get_db)):
     docs = [_get(db, i) for i in body.document_ids]
     if any(d.invoice is None for d in docs):
         raise HTTPException(409, "All documents must be processed first")
-    base = docs[0]
-    mismatches, matched = [], []
-    for f in ("invoice_number", "invoice_date", "supplier_name", "customer_name", "subtotal", "tax", "total", "currency"):
-        vals = [(d.id, d.invoice.data.get(f)) for d in docs]
-        known = [v for _, v in vals if v is not None]
-        norm = lambda v: round(float(v), 2) if isinstance(v, (int, float)) else str(v).strip().lower()  # noqa: E731
-        if len({norm(v) for v in known}) > 1:
-            mismatches.append({"field": f, "values": [{"document_id": i, "value": v} for i, v in vals]})
-        elif known:
-            matched.append(f)
-    sums = [(d.id, round(sum(i["amount"] or 0 for i in d.invoice.data.get("line_items", [])), 2)) for d in docs]
-    if len({s for _, s in sums if s}) > 1:
-        mismatches.append({"field": "line_items_sum", "values": [{"document_id": i, "value": s} for i, s in sums]})
-    return {"base": base.id, "consistent": not mismatches, "matched_fields": matched, "mismatches": mismatches}
+    matched, mismatches = crossverify.compare([(d.id, d.invoice.data) for d in docs])
+    return {"base": docs[0].id, "consistent": not mismatches, "matched_fields": matched, "mismatches": mismatches}
+
+
+_FILE_KEY = func.coalesce(Document.batch_id, Document.id)
+
+
+@api.get("/files")
+def list_files(db: Session = Depends(get_db)):
+    """Uploaded files with the number of invoices found in each."""
+    stmt = select(_FILE_KEY, func.min(Document.filename), func.count(), func.max(Document.created_at)).group_by(_FILE_KEY).order_by(func.max(Document.created_at).desc())
+    return {"items": [{"id": i, "filename": name, "invoices": n} for i, name, n, _ in db.execute(stmt)]}
+
+
+class CrossVerifyFiles(BaseModel):
+    left: str
+    right: str
+
+
+@api.post("/cross-verify/files")
+def cross_verify_files(body: CrossVerifyFiles, db: Session = Depends(get_db)):
+    """Compare every invoice of one file with the same invoice number in another."""
+    if body.left == body.right:
+        raise HTTPException(422, "Choose two different files")
+
+    def invoices(file_id: str):
+        docs = db.scalars(select(Document).where(_FILE_KEY == file_id).options(selectinload(Document.invoice)).order_by(Document.part)).all()
+        if not docs:
+            raise HTTPException(404, "File not found")
+        if any(d.status in ("queued", "processing") for d in docs):
+            raise HTTPException(409, "The file is still being processed")
+        if not any(d.invoice for d in docs):
+            raise HTTPException(409, f"No invoice was extracted from {docs[0].filename}")
+        return [(d.id, d.invoice.data) for d in docs if d.invoice]
+
+    return crossverify.compare_files(invoices(body.left), invoices(body.right))
 
 
 app.include_router(auth.router)

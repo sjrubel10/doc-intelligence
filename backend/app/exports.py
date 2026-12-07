@@ -7,7 +7,7 @@ import io
 from openpyxl import Workbook
 
 COLUMNS = [
-    ("filename", "File"), ("status", "Status"), ("invoice_number", "Invoice number"), ("invoice_date", "Invoice date"),
+    ("filename", "File"), ("part_label", "Part of file"), ("status", "Status"), ("invoice_number", "Invoice number"), ("invoice_date", "Invoice date"),
     ("supplier_name", "Supplier"), ("customer_name", "Customer"), ("subtotal", "Subtotal"), ("tax", "Tax"),
     ("total", "Total"), ("currency", "Currency"), ("line_items", "Line items"), ("issues", "Issues"),
 ]
@@ -16,7 +16,7 @@ COLUMNS = [
 def _row(doc) -> list:
     data = doc.invoice.data if doc.invoice else {}
     values = {
-        "filename": doc.filename, "status": doc.status, "line_items": len(data.get("line_items") or []) if data else "",
+        "filename": doc.filename, "part_label": doc.part_label, "status": doc.status, "line_items": len(data.get("line_items") or []) if data else "",
         "issues": "; ".join(f"{i.severity}: {i.message}" for i in doc.issues),
     }
     return [values[k] if k in values else data.get(k) for k, _ in COLUMNS]

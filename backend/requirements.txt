@@ -8,6 +8,7 @@ pymupdf
 pandas
 openpyxl
 xlrd
+xlwt  # tests only
 pillow
 rapidocr-onnxruntime
 chromadb

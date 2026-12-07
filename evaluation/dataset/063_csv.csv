@@ -1,0 +1,11 @@
+INVOICE,,,
+Vendor: Northwind Traders,,,
+Invoice No: INV-2024063,,,
+Date: 24 Sep 2024,,,
+Bill To: Shapla Enterprise,,,
+Currency: GBP,,,
+Description,Qty,Unit price,Amount
+USB cable,2,150.00,300.00
+,,Subtotal,300.00
+,,Tax,30.00
+,,Total,330.00

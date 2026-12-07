@@ -29,14 +29,20 @@ def _collection():
     return _col
 
 
-def index_document(doc_id: str, text: str, meta: dict) -> bool:
+def index_documents(items: list[tuple[str, str, dict]], batch: int = 64) -> bool:
+    """Index many (id, text, metadata) at once - far faster than one call per invoice."""
     try:
         col = _collection()
-        clean = {k: v for k, v in meta.items() if v is not None}
-        col.upsert(ids=[doc_id], documents=[text[:8000] or " "], metadatas=[clean or {"_": "1"}])
+        for i in range(0, len(items), batch):
+            chunk = items[i:i + batch]
+            col.upsert(
+                ids=[c[0] for c in chunk],
+                documents=[c[1][:8000] or " " for c in chunk],
+                metadatas=[{k: v for k, v in c[2].items() if v is not None} or {"_": "1"} for c in chunk],
+            )
         return True
     except Exception as e:
-        log.warning("semantic indexing failed for %s: %s", doc_id, e)
+        log.warning("semantic indexing failed for %d document(s): %s", len(items), e)
         return False
 
 

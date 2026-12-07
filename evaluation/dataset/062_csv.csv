@@ -1,0 +1,15 @@
+INVOICE,,,
+Vendor: Sunrise Electronics Ltd,,,
+Bill No. NW-2024062,,,
+Date: 08 Mar 2024,,,
+Bill To: Wayne Logistics,,,
+Currency: BDT,,,
+Description,Qty,Unit price,Amount
+Office chair,1,150.00,150.00
+Desk lamp,9,99.90,899.10
+LED panel,6,25.00,150.00
+A4 paper ream,1,99.90,99.90
+Steel bracket,9,150.00,"1,350.00"
+,,Subtotal,"2,649.00"
+,,VAT (15%),264.90
+,,Invoice Total,"2,913.90"

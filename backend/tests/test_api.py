@@ -127,7 +127,7 @@ def test_export_csv_and_xlsx_respect_filters(client, tmp):
     r = client.get("/api/export", params={"format": "csv", "q": "EXP-1"})
     assert r.status_code == 200 and "attachment" in r.headers["content-disposition"]
     rows = r.content.decode("utf-8-sig").splitlines()
-    assert rows[0].startswith("File,Status,Invoice number") and len(rows) == 2 and "EXP-1" in rows[1]
+    assert rows[0].startswith("File,Part of file,Status,Invoice number") and len(rows) == 2 and "EXP-1" in rows[1]
     x = client.get("/api/export", params={"format": "xlsx", "q": "EXP-1"})
     ws = pd.read_excel(io.BytesIO(x.content))
     assert list(ws["Invoice number"]) == ["EXP-1"]
@@ -193,6 +193,6 @@ def test_delete_all_requires_confirmation_and_removes_everything(client, tmp):
     assert client.delete("/api/documents", params={"confirm": "true"}).json()["deleted"] == 0   # idempotent
 
 
-def test_list_limit_can_reach_500(client):
-    assert client.get("/api/documents", params={"limit": 500}).status_code == 200
-    assert client.get("/api/documents", params={"limit": 501}).status_code == 422
+def test_list_limit_is_capped(client):
+    assert client.get("/api/documents", params={"limit": 2000}).status_code == 200
+    assert client.get("/api/documents", params={"limit": 2001}).status_code == 422

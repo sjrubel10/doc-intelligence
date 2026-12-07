@@ -1,4 +1,4 @@
-// VITE_API_URL: full URL in dev; empty string = same origin (behind the nginx proxy in Docker).
+// VITE_API_URL: full URL in dev; empty string = same origin (UI and API behind one server).
 const RAW = import.meta.env.VITE_API_URL;
 const BASE = (RAW === undefined ? "http://localhost:8001" : RAW).replace(/\/$/, "");
 
@@ -67,6 +67,8 @@ export const api = {
   remove: (id) => json(`/api/documents/${id}`, { method: "DELETE" }),
   removeAll: () => json("/api/documents", { method: "DELETE", params: { confirm: "true" } }),
   search: (q, mode, limit) => json("/api/search", { params: { q, mode, limit } }),
+  files: () => json("/api/files"),
+  crossVerifyFiles: (left, right) => json("/api/cross-verify/files", { method: "POST", body: { left, right } }),
   crossVerify: (ids) => json("/api/cross-verify", { method: "POST", body: { document_ids: ids } }),
 
   /** Open the original upload in a new tab. */

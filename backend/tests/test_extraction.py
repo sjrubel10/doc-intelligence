@@ -122,3 +122,13 @@ def test_foreign_tax_labels():
 def test_total_and_tax_lines_are_never_line_items():
     data, _, _ = extraction.extract_rules("Subtotal  100.00  100.00\nTax  10.00  10.00\nAmount Due  110.00  110.00\nTotal  110.00")
     assert data["line_items"] == []
+
+
+def test_common_label_synonyms():
+    data = extraction.extract_rules("Document No: D-55\nDated: 05-Mar-2024\nBuyer: Shapla Enterprise\nNet Amount 100.00\nTotal 100.00")[0]
+    assert (data["invoice_number"], data["invoice_date"], data["customer_name"], data["subtotal"]) == ("D-55", "2024-03-05", "Shapla Enterprise", 100.0)
+
+
+def test_ref_is_used_but_flagged():
+    data = extraction.extract_rules("Ref: PO-991\nTotal 10.00")[0]
+    assert data["invoice_number"] == "PO-991" and "invoice_number" in data["uncertain_fields"]

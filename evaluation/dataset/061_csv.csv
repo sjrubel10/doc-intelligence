@@ -1,0 +1,14 @@
+INVOICE,,,
+From: Delta Print Works,,,
+Bill No. NW-2024061,,,
+Issue Date: 19 Feb 2025,,,
+Buyer: Globex Corporation,,,
+Currency: BDT,,,
+Description,Qty,Unit price,Amount
+Printed flyer,2,"1,250.00","2,500.00"
+Desk lamp,6,4.50,27.00
+A4 paper ream,8,480.00,"3,840.00"
+Toner cartridge,6,25.00,150.00
+,,Sub Total,"6,517.00"
+,,Tax,325.85
+,,Total,"6,842.85"

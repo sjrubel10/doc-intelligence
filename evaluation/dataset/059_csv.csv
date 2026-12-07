@@ -1,0 +1,14 @@
+INVOICE,,,
+Supplier: Padma Food Supplies,,,
+Invoice Number: NW-2024059,,,
+Invoice Date: 07 May 2025,,,
+Customer: Umbrella Retail,,,
+Currency: BDT,,,
+Description,Qty,Unit price,Amount
+A4 paper ream,2,99.90,199.80
+Toner cartridge,6,4.50,27.00
+Basmati rice bag,4,"1,250.00","5,000.00"
+Office chair,11,4.50,49.50
+,,Net Amount,"5,276.30"
+,,Tax,263.81
+,,Amount Payable,"5,540.11"

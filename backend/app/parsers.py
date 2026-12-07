@@ -30,6 +30,8 @@ class Parsed:
     kind: str
     ocr_used: bool = False
     warnings: list[str] = field(default_factory=list)
+    page_texts: list[str] = field(default_factory=list)          # PDF / TIFF: text of each page
+    tables: list[tuple[str, list[list[str]]]] = field(default_factory=list)  # spreadsheets: (sheet, rows)
 
 
 def detect_type(path: Path, filename: str) -> str:
@@ -56,10 +58,13 @@ def detect_type(path: Path, filename: str) -> str:
     raise ParseError(f"File content does not match extension '{ext}' (corrupted or renamed file)")
 
 
-def parse(path: Path, filename: str) -> Parsed:
+def parse(path: Path, filename: str, on_page=None) -> Parsed:
+    """`on_page(done, total)` is called as pages of a long document are read."""
     kind = detect_type(path, filename)
     try:
-        return {"pdf": parse_pdf, "image": parse_image, "xlsx": parse_sheet, "xls": parse_sheet, "csv": parse_csv}[kind](path, kind)
+        if kind == "pdf":
+            return parse_pdf(path, kind, on_page)
+        return {"image": parse_image, "xlsx": parse_sheet, "xls": parse_sheet, "csv": parse_csv}[kind](path, kind)
     except ParseError:
         raise
     except Exception as e:  # any library failure on a broken file
@@ -102,7 +107,7 @@ def page_text(page) -> str:
     return _REPEATED_SIGN.sub(r"\1", "\n".join(lines)).strip()
 
 
-def parse_pdf(path: Path, kind: str = "pdf") -> Parsed:
+def parse_pdf(path: Path, kind: str = "pdf", on_page=None) -> Parsed:
     import pymupdf as fitz
 
     try:
@@ -127,13 +132,20 @@ def parse_pdf(path: Path, kind: str = "pdf") -> Parsed:
                     used_ocr = True
                     if text and conf < OCR_MIN_CONF:
                         warnings.append(f"page {i + 1}: low OCR confidence ({conf:.2f})")
-                parts.append(f"--- page {i + 1} ---\n{text}")
+                parts.append(text)
             except Exception as e:
                 failed += 1
+                parts.append("")
                 warnings.append(f"page {i + 1} unreadable: {e}")
+            if on_page:
+                on_page(i + 1, n)
         if failed == n:
             raise ParseError("No page of the PDF could be read")
-    return Parsed("\n\n".join(parts), n, kind, used_ocr, warnings)
+    return Parsed(_join_pages(parts), n, kind, used_ocr, warnings, page_texts=parts)
+
+
+def _join_pages(pages: list[str]) -> str:
+    return "\n\n".join(f"--- page {i} ---\n{t}" for i, t in enumerate(pages, 1)) if any(p.strip() for p in pages) else ""
 
 
 def parse_image(path: Path, kind: str = "image") -> Parsed:
@@ -150,20 +162,16 @@ def parse_image(path: Path, kind: str = "image") -> Parsed:
             warnings.append(f"page {i + 1}: no text recognised")
         elif conf < OCR_MIN_CONF:
             warnings.append(f"page {i + 1}: low OCR confidence ({conf:.2f})")
-        parts.append(f"--- page {i + 1} ---\n{text}")
-    if all(not p.split("\n", 1)[1].strip() for p in parts):
+        parts.append(text)
+    if not any(p.strip() for p in parts):
         raise ParseError("OCR found no text in the image")
-    return Parsed("\n\n".join(parts), len(frames), kind, True, warnings)
+    return Parsed(_join_pages(parts), len(frames), kind, True, warnings, page_texts=parts)
 
 
-def _df_to_text(df: pd.DataFrame) -> str:
+def _df_rows(df: pd.DataFrame) -> list[list[str]]:
     df = df.dropna(how="all").dropna(axis=1, how="all")
-    lines = []
-    for row in df.itertuples(index=False):
-        cells = ["" if pd.isna(c) else str(c).strip() for c in row]
-        if any(cells):
-            lines.append(" | ".join(cells))
-    return "\n".join(lines)
+    rows = [["" if pd.isna(c) else str(c).strip() for c in row] for row in df.itertuples(index=False)]
+    return [r for r in rows if any(r)]
 
 
 def parse_sheet(path: Path, kind: str) -> Parsed:
@@ -171,16 +179,18 @@ def parse_sheet(path: Path, kind: str) -> Parsed:
         sheets = pd.read_excel(path, sheet_name=None, header=None, dtype=object)
     except Exception as e:
         raise ParseError(f"Corrupted or unreadable spreadsheet: {e}") from e
-    parts, warnings = [], []
+    parts, warnings, tables = [], [], []
     for name, df in sheets.items():
-        t = _df_to_text(df)
+        rows = _df_rows(df)
+        t = "\n".join(" | ".join(r) for r in rows)
         if not t:
             warnings.append(f"sheet '{name}' is empty")
             continue
         parts.append(f"=== Sheet: {name} ===\n{t}")
+        tables.append((str(name), rows))
     if not parts:
         raise ParseError("Spreadsheet contains no data")
-    return Parsed("\n\n".join(parts), len(sheets), kind, False, warnings)
+    return Parsed("\n\n".join(parts), len(sheets), kind, False, warnings, tables=tables)
 
 
 def _decode_csv(raw: bytes) -> tuple[str, list[str]]:
@@ -203,4 +213,4 @@ def parse_csv(path: Path, kind: str = "csv") -> Parsed:
     lines = [" | ".join(c for c in row if c) for row in rows if any(row)]
     if not lines:
         raise ParseError("CSV is empty or contains no data")
-    return Parsed("\n".join(lines), 1, kind, False, warnings)
+    return Parsed("\n".join(lines), 1, kind, False, warnings, tables=[("", [r for r in rows if any(r)])])

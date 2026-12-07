@@ -7,7 +7,7 @@ import ConfirmDialog from "./ConfirmDialog.jsx";
 import ExportMenu from "./ExportMenu.jsx";
 
 const PAGE = 20;
-const MAX_SHOWN = 500;   // the list API's per-request limit
+const MAX_SHOWN = 2000;  // the list API's per-request limit
 const MAX_SEMANTIC = 50; // the search API's per-request limit
 const STATUS_LABEL = { completed: "Completed", needs_review: "Needs review", processing: "Processing", queued: "Queued", failed: "Failed" };
 const NO_FILTERS = { supplier: "", date_from: "", date_to: "", min_total: "", max_total: "" };
@@ -121,11 +121,11 @@ export default function DocList({ tick, status, onStatus, selectedId, onSelect, 
             <tbody>
               {loading ? <SkeletonRows /> : data.items.map((d) => (
                 <tr key={d.id} className={d.id === selectedId ? "sel" : ""} tabIndex={0} aria-selected={d.id === selectedId} onClick={() => onSelect(d.id)} onKeyDown={(e) => e.key === "Enter" && onSelect(d.id)}>
-                  <td className="ellipsis" title={d.filename}>{d.filename}{d.score != null && <span className="muted"> · {Math.round(d.score * 100)}%</span>}</td>
+                  <td className="ellipsis" title={d.part_label ? `${d.filename} (${d.part_label})` : d.filename}>{d.filename}{d.part_label && <span className="muted"> · {d.part_label}</span>}{d.score != null && <span className="muted"> · {Math.round(d.score * 100)}%</span>}</td>
                   <td className="ellipsis">{d.supplier_name || "—"}</td>
                   <td className="ellipsis">{d.invoice_number || "—"}</td>
                   <td className="num">{money(d.total, d.currency)}</td>
-                  <td><StatusBadge status={d.status} />{d.issue_count > 0 && <span className="count" title="Validation issues">{d.issue_count}</span>}</td>
+                  <td><StatusBadge status={d.status} />{d.status === "processing" && d.pages_done != null && <span className="muted"> {d.pages_done}/{d.page_count}</span>}{d.issue_count > 0 && <span className="count" title="Validation issues">{d.issue_count}</span>}</td>
                   <td className="act">
                     <button className="row-del" aria-label={`Delete ${d.filename}`} title="Delete" onClick={(e) => { e.stopPropagation(); setConfirm({ kind: "one", doc: d }); }}>
                       <Icon name="trash" size={16} />

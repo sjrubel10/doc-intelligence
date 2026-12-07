@@ -1,0 +1,10 @@
+# never rewrite line endings of document fixtures
+*.pdf binary
+*.png binary
+*.jpg binary
+*.tif binary
+*.tiff binary
+*.xlsx binary
+*.xls binary
+sample-invoices/*.csv binary
+evaluation/dataset/*.csv binary

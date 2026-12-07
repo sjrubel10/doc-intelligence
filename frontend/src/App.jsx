@@ -7,6 +7,7 @@ import ApiKeyMenu from "./components/ApiKeyMenu.jsx";
 import CrossVerify from "./components/CrossVerify.jsx";
 import DocDetail from "./components/DocDetail.jsx";
 import DocList from "./components/DocList.jsx";
+import FileCompare from "./components/FileCompare.jsx";
 import Login from "./components/Login.jsx";
 import StatCards from "./components/StatCards.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
@@ -14,7 +15,7 @@ import Upload from "./components/Upload.jsx";
 import Welcome from "./components/Welcome.jsx";
 
 const POLL_MS = 2000;
-const VIEWS = [["documents", "Documents"], ["verify", "Cross-verify"]];
+const VIEWS = [["documents", "Documents"], ["files", "Compare files"], ["verify", "Compare documents"]];
 
 export default function App() {
   const toast = useToast();
@@ -109,6 +110,8 @@ export default function App() {
               <DocDetail id={selected} tick={tick} onChanged={refresh} onDeleted={onDeleted} />
             </main>
           </>
+        ) : view === "files" ? (
+          <FileCompare />
         ) : (
           <CrossVerify />
         )}

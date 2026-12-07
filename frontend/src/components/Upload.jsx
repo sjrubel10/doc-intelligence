@@ -38,7 +38,7 @@ export default function Upload({ onUploaded }) {
       <input ref={input} type="file" multiple hidden accept={ACCEPT} onChange={(e) => send(e.target.files)} />
       <div className="drop-icon" aria-hidden>⬆</div>
       <div className="drop-title">{busy ? "Uploading…" : "Drop invoices here, or click to browse"}</div>
-      <div className="muted">PDF, JPG, PNG, TIFF, XLSX, XLS, CSV · up to 50 MB each</div>
+      <div className="muted">PDF, JPG, PNG, TIFF, XLSX, XLS, CSV · up to 200 MB each</div>
     </div>
   );
 }

@@ -1,0 +1,12 @@
+INVOICE,,,
+Supplier: Delta Print Works,,,
+Bill No. INV-2024058,,,
+"Date: September 03, 2024",,,
+Customer: Initech Bangladesh,,,
+Currency: USD,,,
+Description,Qty,Unit price,Amount
+USB cable,6,25.00,150.00
+A4 paper ream,3,99.90,299.70
+,,Subtotal,449.70
+,,GST,44.97
+,,Total Due,494.67

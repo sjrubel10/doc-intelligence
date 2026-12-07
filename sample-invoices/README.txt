@@ -26,3 +26,8 @@ File                                   Expected result
 Other things to try: search "Globex" (keyword) and "invoice from a food supplier" (semantic), filters (status, supplier,
 date, total), CSV/Excel export, "View original", editing a field or line item, Delete, Reprocess.
 Regenerate with:  cd backend && .venv\Scripts\python scripts/make_samples.py
+
+Compare files (menu "Compare files": first = 21, second = 22)
+21_five_invoices_in_one.pdf   split into 5 invoices (CMP-001..005)
+22_invoice_register.xlsx      split into 5 invoices; expected result: 3 matching, CMP-002 total differs,
+                              CMP-004 only in the PDF, CMP-006 only in the register

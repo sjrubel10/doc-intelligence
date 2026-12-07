@@ -131,10 +131,10 @@ def _find_amount(lines, pattern, exclude=None, last=False) -> float | None:
     return None
 
 
-def _parse_date(s: str) -> tuple[str | None, bool]:
+def parse_date(s: str) -> tuple[str | None, bool]:
     """Returns (iso, ambiguous)."""
     s = s.strip().rstrip(".")
-    for fmt in ("%Y-%m-%d", "%Y/%m/%d", "%d %b %Y", "%d %B %Y", "%b %d, %Y", "%B %d, %Y", "%b %d %Y", "%B %d %Y"):
+    for fmt in ("%Y-%m-%d", "%Y/%m/%d", "%d %b %Y", "%d %B %Y", "%d-%b-%Y", "%d-%B-%Y", "%b %d, %Y", "%B %d, %Y", "%b %d %Y", "%B %d %Y"):
         try:
             return datetime.strptime(s, fmt).strftime("%Y-%m-%d"), False
         except ValueError:
@@ -158,6 +158,14 @@ def _parse_date(s: str) -> tuple[str | None, bool]:
     return None, False
 
 
+_NUMBER_RE = re.compile(r"(?:invoice|inv|receipt|bill|document|rechnung(?:s)?|facture|factura|fattura|চালান)\s*\.?\s*(?:no\.?|nr\.?|number|nummer|num|n[°º]|#|নম্বর|নং)\s*[:#.]?\s*([A-Za-z0-9][A-Za-z0-9\-/_.]{1,})", re.I)
+
+
+def find_invoice_number(text: str) -> str | None:
+    m = _NUMBER_RE.search(_clean(text))
+    return m[1].rstrip(".") if m else None
+
+
 def extract_rules(text: str) -> tuple[dict, str, list[str]]:
     text = _clean(text)
     lines = [l.strip() for l in text.splitlines() if l.strip() and not l.startswith("---")]
@@ -165,19 +173,22 @@ def extract_rules(text: str) -> tuple[dict, str, list[str]]:
     out: dict = {k: None for k in FIELDS}
     out["line_items"] = []
 
-    m = re.search(r"(?:invoice|inv|receipt|bill|rechnung(?:s)?|facture|factura|fattura|চালান)\s*\.?\s*(?:no\.?|nr\.?|number|nummer|num|n[°º]|#|নম্বর|নং)\s*[:#.]?\s*([A-Za-z0-9][A-Za-z0-9\-/_.]{1,})", text, re.I)
-    if m:
-        out["invoice_number"] = m[1].rstrip(".")
+    out["invoice_number"] = find_invoice_number(text)
+    if out["invoice_number"] is None:  # "Ref:" is often the invoice number, but may be an order reference: flag it
+        m = re.search(r"^\s*ref(?:erence)?\.?\s*(?:no\.?|#)?\s*:\s*([A-Za-z0-9\-/_.]*\d[A-Za-z0-9\-/_.]*)", text, re.I | re.M)
+        if m:
+            out["invoice_number"] = m[1].rstrip(".")
+            uncertain.append("invoice_number")
 
-    m = re.search(r"(?:(?:invoice|bill)\s*)?(?:date(?:\s+of\s+issue)?|তারিখ)\s*[:]?\s*([0-9]{4}[-/][0-9]{1,2}[-/][0-9]{1,2}|[0-9]{1,2}[/.\-][0-9]{1,2}[/.\-][0-9]{2,4}|[0-9]{1,2} [A-Za-z]{3,9} [0-9]{4}|[A-Za-z]{3,9}\.? [0-9]{1,2},? [0-9]{4})", text, re.I)
+    m = re.search(r"(?:(?:invoice|bill)\s*)?(?:date(?:d|\s+of\s+issue)?|তারিখ)\s*[:]?\s*([0-9]{4}[-/][0-9]{1,2}[-/][0-9]{1,2}|[0-9]{1,2}[/.\-][0-9]{1,2}[/.\-][0-9]{2,4}|[0-9]{1,2}[ \-][A-Za-z]{3,9}[ \-][0-9]{4}|[A-Za-z]{3,9}\.? [0-9]{1,2},? [0-9]{4})", text, re.I)
     if m:
-        iso, ambiguous = _parse_date(m[1])
+        iso, ambiguous = parse_date(m[1])
         out["invoice_date"] = iso
         if iso is None:
             uncertain.append("invoice_date")
     else:  # unlabelled date (typical on receipts): only an unambiguous format is accepted, and it is flagged
         m = re.search(r"\b(\d{4}-\d{2}-\d{2}|\d{1,2} [A-Za-z]{3,9} \d{4})\b", text)
-        iso = _parse_date(m[1])[0] if m else None
+        iso = parse_date(m[1])[0] if m else None
         out["invoice_date"] = iso
         if iso:
             uncertain.append("invoice_date")
@@ -194,9 +205,9 @@ def extract_rules(text: str) -> tuple[dict, str, list[str]]:
     if out["supplier_name"] is None and lines and not re.search(r"invoice|receipt|bill|চালান|রসিদ|মেমো", lines[0], re.I):
         out["supplier_name"] = lines[0]  # letterhead guess -> flagged
         uncertain.append("supplier_name")
-    out["customer_name"] = party(r"bill(?:ed)? to|customer|sold to|client|ক্রেতা|গ্রাহক")
+    out["customer_name"] = party(r"bill(?:ed)? to|customer|sold to|client|buyer|ক্রেতা|গ্রাহক")
 
-    out["subtotal"] = _find_amount(lines, r"sub\s*-?\s*total|উপমোট|সাব\s*টোটাল")
+    out["subtotal"] = _find_amount(lines, r"sub\s*-?\s*total|net amount|উপমোট|সাব\s*টোটাল")
     out["tax"] = _find_amount(lines, r"\b(tax|vat|gst|mwst|ust|tva|iva)\b|ভ্যাট|ট্যাক্স|কর\b", exclude=r"sub\s*-?\s*total|tax\s+invoice|উপমোট")
     out["total"] = _find_amount(
         lines,

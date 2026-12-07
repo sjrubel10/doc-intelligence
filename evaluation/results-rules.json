@@ -1,0 +1,3297 @@
+{
+ "dataset": "dataset",
+ "results": [
+  {
+   "file": "001_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 1.275,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024001",
+     "got": "INV-2024001"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-01-26",
+     "got": "2024-01-26"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Meghna Paper House",
+     "got": "Meghna Paper House"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 1590,
+     "got": 1590.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 159.0,
+     "got": 159.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 1749.0,
+     "got": 1749.0
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "002_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.305,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024002",
+     "got": "SR-2024002"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-09-28",
+     "got": "2024-09-28"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Orion Hardware Co",
+     "got": "Orion Hardware Co"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Rupali Stores",
+     "got": "Rupali Stores"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 17300,
+     "got": 17300.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 1730.0,
+     "got": 1730.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 19030.0,
+     "got": 19030.0
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "003_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "needs_review",
+   "seconds": 0.399,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024003",
+     "got": "BL-2024003"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-01-05",
+     "got": "2025-01-05"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Meghna Paper House",
+     "got": "Meghna Paper House"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Wayne Logistics",
+     "got": "Wayne Logistics"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 13.5,
+     "got": 13.5
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 0.68,
+     "got": 0.68
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 14.18,
+     "got": 14.18
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "USD",
+     "got": "USD"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "004_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "needs_review",
+   "seconds": 0.35,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024004",
+     "got": "BL-2024004"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-04-01",
+     "got": "2024-04-01"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Northwind Traders",
+     "got": "Northwind Traders"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 200,
+     "got": 200.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 20.0,
+     "got": 20.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 220.0,
+     "got": 220.0
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "005_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "needs_review",
+   "seconds": 0.39,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024005",
+     "got": "BL-2024005"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-02-04",
+     "got": "2024-02-04"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Blue River Textiles",
+     "got": "Blue River Textiles"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Rupali Stores",
+     "got": "Rupali Stores"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 1411.5,
+     "got": 1411.5
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 141.15,
+     "got": 141.15
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 1552.65,
+     "got": 1552.65
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "USD",
+     "got": "USD"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "006_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.35,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024006",
+     "got": "BL-2024006"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-01-30",
+     "got": "2025-01-30"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Delta Print Works",
+     "got": "Delta Print Works"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 9300,
+     "got": 9300.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 1395.0,
+     "got": 1395.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 10695.0,
+     "got": 10695.0
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "USD",
+     "got": "USD"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "007_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "needs_review",
+   "seconds": 0.34,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024007",
+     "got": "INV-2024007"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-03-27",
+     "got": "2024-03-27"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Sunrise Electronics Ltd",
+     "got": "Sunrise Electronics Ltd"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 14019.9,
+     "got": 14019.9
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 701.0,
+     "got": 701.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 14720.9,
+     "got": 14720.9
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "008_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.403,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "NW-2024008",
+     "got": "NW-2024008"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-09-29",
+     "got": "2024-09-29"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Padma Food Supplies",
+     "got": "Padma Food Supplies"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Initech Bangladesh",
+     "got": "Initech Bangladesh"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 27.0,
+     "got": 27.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 4.05,
+     "got": 4.05
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 31.05,
+     "got": 31.05
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "009_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.33,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024009",
+     "got": "SR-2024009"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-03-11",
+     "got": "2024-03-11"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Orion Hardware Co",
+     "got": "Orion Hardware Co"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 4800,
+     "got": 4800.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 240.0,
+     "got": 240.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 5040.0,
+     "got": 5040.0
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "010_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.333,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024010",
+     "got": "INV-2024010"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-01-04",
+     "got": "2025-01-04"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Kestrel Office Goods",
+     "got": "Kestrel Office Goods"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Rupali Stores",
+     "got": "Rupali Stores"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 2880,
+     "got": 2880.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 288.0,
+     "got": 288.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 3168.0,
+     "got": 3168.0
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "011_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "needs_review",
+   "seconds": 0.323,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024011",
+     "got": "BL-2024011"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-08-14",
+     "got": "2024-08-14"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Meghna Paper House",
+     "got": "Meghna Paper House"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Initech Bangladesh",
+     "got": "Initech Bangladesh"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 908.1,
+     "got": 908.1
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 45.41,
+     "got": 45.41
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 953.51,
+     "got": 953.51
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "012_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.328,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024012",
+     "got": "SR-2024012"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-02-10",
+     "got": "2024-02-10"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Orion Hardware Co",
+     "got": "Orion Hardware Co"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Globex Corporation",
+     "got": "Globex Corporation"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 5204.2,
+     "got": 5204.2
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 260.21,
+     "got": 260.21
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 5464.41,
+     "got": 5464.41
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "USD",
+     "got": "USD"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "013_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.336,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024013",
+     "got": "BL-2024013"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-05-21",
+     "got": "2024-05-21"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Kestrel Office Goods",
+     "got": "Kestrel Office Goods"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 1545.0,
+     "got": 1545.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 231.75,
+     "got": 231.75
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 1776.75,
+     "got": 1776.75
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "USD",
+     "got": "USD"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "014_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "needs_review",
+   "seconds": 0.329,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024014",
+     "got": "INV-2024014"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-01-13",
+     "got": "2025-01-13"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Delta Print Works",
+     "got": "Delta Print Works"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Wayne Logistics",
+     "got": "Wayne Logistics"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 1218.9,
+     "got": 1218.9
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 182.84,
+     "got": 182.84
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 1401.74,
+     "got": 1401.74
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "015_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.323,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024015",
+     "got": "BL-2024015"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-08-03",
+     "got": "2024-08-03"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Blue River Textiles",
+     "got": "Blue River Textiles"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Wayne Logistics",
+     "got": "Wayne Logistics"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 5280,
+     "got": 5280.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 528.0,
+     "got": 528.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 5808.0,
+     "got": 5808.0
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "USD",
+     "got": "USD"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "016_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.34,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024016",
+     "got": "SR-2024016"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-04-17",
+     "got": "2025-04-17"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Blue River Textiles",
+     "got": "Blue River Textiles"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 4800,
+     "got": 4800.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 240.0,
+     "got": 240.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 5040.0,
+     "got": 5040.0
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "017_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "needs_review",
+   "seconds": 0.318,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "NW-2024017",
+     "got": "NW-2024017"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-10-28",
+     "got": "2024-10-28"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Sunrise Electronics Ltd",
+     "got": "Sunrise Electronics Ltd"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Globex Corporation",
+     "got": "Globex Corporation"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 326.0,
+     "got": 326.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 16.3,
+     "got": 16.3
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 342.3,
+     "got": 342.3
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "018_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "needs_review",
+   "seconds": 0.326,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024018",
+     "got": "SR-2024018"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-10-16",
+     "got": "2024-10-16"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Blue River Textiles",
+     "got": "Blue River Textiles"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Initech Bangladesh",
+     "got": "Initech Bangladesh"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 1068,
+     "got": 1068.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 53.4,
+     "got": 53.4
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 1121.4,
+     "got": 1121.4
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "019_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.331,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "NW-2024019",
+     "got": "NW-2024019"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-03-19",
+     "got": "2024-03-19"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Meghna Paper House",
+     "got": "Meghna Paper House"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Initech Bangladesh",
+     "got": "Initech Bangladesh"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 8750,
+     "got": 8750.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 1312.5,
+     "got": 1312.5
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 10062.5,
+     "got": 10062.5
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "USD",
+     "got": "USD"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "020_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "needs_review",
+   "seconds": 0.317,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024020",
+     "got": "BL-2024020"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-06-06",
+     "got": "2024-06-06"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Blue River Textiles",
+     "got": "Blue River Textiles"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Umbrella Retail",
+     "got": "Umbrella Retail"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 1475,
+     "got": 1475.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 73.75,
+     "got": 73.75
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 1548.75,
+     "got": 1548.75
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "021_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.333,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024021",
+     "got": "BL-2024021"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-01-31",
+     "got": "2024-01-31"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Kestrel Office Goods",
+     "got": "Kestrel Office Goods"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Umbrella Retail",
+     "got": "Umbrella Retail"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 8750,
+     "got": 8750.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 875.0,
+     "got": 875.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 9625.0,
+     "got": 9625.0
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "022_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.328,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024022",
+     "got": "SR-2024022"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-03-11",
+     "got": "2025-03-11"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Kestrel Office Goods",
+     "got": "Kestrel Office Goods"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Wayne Logistics",
+     "got": "Wayne Logistics"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 8270,
+     "got": 8270.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 413.5,
+     "got": 413.5
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 8683.5,
+     "got": 8683.5
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "023_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.362,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024023",
+     "got": "INV-2024023"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-11-25",
+     "got": "2024-11-25"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Kestrel Office Goods",
+     "got": "Kestrel Office Goods"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 1975,
+     "got": 1975.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 296.25,
+     "got": 296.25
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 2271.25,
+     "got": 2271.25
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "024_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "needs_review",
+   "seconds": 0.35,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024024",
+     "got": "SR-2024024"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-08-06",
+     "got": "2025-08-06"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Orion Hardware Co",
+     "got": "Orion Hardware Co"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Rupali Stores",
+     "got": "Rupali Stores"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 15009.0,
+     "got": 15009.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 750.45,
+     "got": 750.45
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 15759.45,
+     "got": 15759.45
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "025_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "needs_review",
+   "seconds": 0.354,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "NW-2024025",
+     "got": "NW-2024025"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-05-30",
+     "got": "2024-05-30"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Sunrise Electronics Ltd",
+     "got": "Sunrise Electronics Ltd"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Globex Corporation",
+     "got": "Globex Corporation"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 6945,
+     "got": 6945.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 347.25,
+     "got": 347.25
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 7292.25,
+     "got": 7292.25
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "026_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "needs_review",
+   "seconds": 0.328,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024026",
+     "got": "SR-2024026"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-01-05",
+     "got": "2024-01-05"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Delta Print Works",
+     "got": "Delta Print Works"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Wayne Logistics",
+     "got": "Wayne Logistics"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 5333.8,
+     "got": 5333.8
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 533.38,
+     "got": 533.38
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 5867.18,
+     "got": 5867.18
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "027_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.391,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024027",
+     "got": "INV-2024027"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-03-05",
+     "got": "2024-03-05"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Delta Print Works",
+     "got": "Delta Print Works"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Initech Bangladesh",
+     "got": "Initech Bangladesh"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 4764,
+     "got": 4764.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 714.6,
+     "got": 714.6
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 5478.6,
+     "got": 5478.6
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "028_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.339,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024028",
+     "got": "BL-2024028"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-07-13",
+     "got": "2024-07-13"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Sunrise Electronics Ltd",
+     "got": "Sunrise Electronics Ltd"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Umbrella Retail",
+     "got": "Umbrella Retail"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 367,
+     "got": 367.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 55.05,
+     "got": 55.05
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 422.05,
+     "got": 422.05
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "029_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.362,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024029",
+     "got": "INV-2024029"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-12-08",
+     "got": "2024-12-08"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Blue River Textiles",
+     "got": "Blue River Textiles"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 5000,
+     "got": 5000.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 750.0,
+     "got": 750.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 5750.0,
+     "got": 5750.0
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "030_digital_pdf.pdf",
+   "category": "digital_pdf",
+   "status": "completed",
+   "seconds": 0.331,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024030",
+     "got": "BL-2024030"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-04-01",
+     "got": "2025-04-01"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Meghna Paper House",
+     "got": "Meghna Paper House"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Initech Bangladesh",
+     "got": "Initech Bangladesh"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 4665.9,
+     "got": 4665.9
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 233.29,
+     "got": 233.29
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 4899.19,
+     "got": 4899.19
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "031_scan_clean.png",
+   "category": "scan_clean",
+   "status": "needs_review",
+   "seconds": 6.415,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024031",
+     "got": "SR-2024031"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-04-29",
+     "got": "2024-04-29"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Delta Print Works",
+     "got": "Delta Print Works"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "empty",
+     "expected": 11799.4,
+     "got": null
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 1179.94,
+     "got": 1179.94
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 12979.34,
+     "got": 12979.34
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": false,
+   "all_correct": false
+  },
+  {
+   "file": "032_scan_clean.png",
+   "category": "scan_clean",
+   "status": "completed",
+   "seconds": 4.889,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024032",
+     "got": "INV-2024032"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-03-06",
+     "got": "2025-03-06"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Padma Food Supplies",
+     "got": "Padma Food Supplies"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Umbrella Retail",
+     "got": "Umbrella Retail"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 21382,
+     "got": 21382.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 3207.3,
+     "got": 3207.3
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 24589.3,
+     "got": 24589.3
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "033_scan_clean.png",
+   "category": "scan_clean",
+   "status": "needs_review",
+   "seconds": 5.073,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024033",
+     "got": "INV-2024033"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-05-23",
+     "got": "2025-05-23"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Padma Food Supplies",
+     "got": "Padma Food Supplies"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Wayne Logistics",
+     "got": "Wayne Logistics"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 3155,
+     "got": 3155.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 473.25,
+     "got": 473.25
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 3628.25,
+     "got": 3628.25
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": false,
+   "all_correct": false
+  },
+  {
+   "file": "034_scan_clean.png",
+   "category": "scan_clean",
+   "status": "needs_review",
+   "seconds": 4.479,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024034",
+     "got": "INV-2024034"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-08-01",
+     "got": "2024-08-01"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Blue River Textiles",
+     "got": "Blue River Textiles"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Globex Corporation",
+     "got": "Globex Corporation"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 6635.7,
+     "got": 6635.7
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 663.57,
+     "got": 663.57
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 7299.27,
+     "got": 7299.27
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "USD",
+     "got": "USD"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "035_scan_clean.png",
+   "category": "scan_clean",
+   "status": "needs_review",
+   "seconds": 7.183,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024035",
+     "got": "SR-2024035"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-03-30",
+     "got": "2025-03-30"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Sunrise Electronics Ltd",
+     "got": "Sunrise Electronics Ltd"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "empty",
+     "expected": 14058.5,
+     "got": null
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 2108.78,
+     "got": 2108.78
+    },
+    "total": {
+     "outcome": "wrong",
+     "expected": 16167.28,
+     "got": 167.28
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": false,
+   "all_correct": false
+  },
+  {
+   "file": "036_scan_clean.png",
+   "category": "scan_clean",
+   "status": "needs_review",
+   "seconds": 4.485,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024036",
+     "got": "INV-2024036"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-08-28",
+     "got": "2024-08-28"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Sunrise Electronics Ltd",
+     "got": "Sunrise Electronics Ltd"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Umbrella Retail",
+     "got": "Umbrella Retail"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 1200,
+     "got": 1200.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 60.0,
+     "got": 60.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 1260.0,
+     "got": 1260.0
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "037_scan_noisy.jpg",
+   "category": "scan_noisy",
+   "status": "needs_review",
+   "seconds": 5.928,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024037",
+     "got": "BL-2024037"
+    },
+    "invoice_date": {
+     "outcome": "empty",
+     "expected": "2025-05-08",
+     "got": null
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Meghna Paper House",
+     "got": "Meghna Paper House"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 5598,
+     "got": 5598.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 839.7,
+     "got": 839.7
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 6437.7,
+     "got": 6437.7
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": false,
+   "all_correct": false
+  },
+  {
+   "file": "038_scan_noisy.jpg",
+   "category": "scan_noisy",
+   "status": "needs_review",
+   "seconds": 4.06,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "NW-2024038",
+     "got": "NW-2024038"
+    },
+    "invoice_date": {
+     "outcome": "empty",
+     "expected": "2024-09-17",
+     "got": null
+    },
+    "supplier_name": {
+     "outcome": "wrong",
+     "expected": "Kestrel Office Goods",
+     "got": "Kestrel OfficeGoods"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Umbrella Retail",
+     "got": "Umbrella Retail"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 6098.7,
+     "got": 6098.7
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 609.87,
+     "got": 609.87
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 6708.57,
+     "got": 6708.57
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "USD",
+     "got": "USD"
+    }
+   },
+   "line_items": true,
+   "all_correct": false
+  },
+  {
+   "file": "039_scan_noisy.jpg",
+   "category": "scan_noisy",
+   "status": "needs_review",
+   "seconds": 4.962,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024039",
+     "got": "SR-2024039"
+    },
+    "invoice_date": {
+     "outcome": "empty",
+     "expected": "2025-01-14",
+     "got": null
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Orion Hardware Co",
+     "got": "Orion Hardware Co"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 6829.5,
+     "got": 6829.5
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 341.48,
+     "got": 341.48
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 7170.98,
+     "got": 7170.98
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "USD",
+     "got": "USD"
+    }
+   },
+   "line_items": false,
+   "all_correct": false
+  },
+  {
+   "file": "040_scan_noisy.jpg",
+   "category": "scan_noisy",
+   "status": "needs_review",
+   "seconds": 4.615,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024040",
+     "got": "SR-2024040"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-07-31",
+     "got": "2024-07-31"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Blue River Textiles",
+     "got": "Blue River Textiles"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Initech Bangladesh",
+     "got": "Initech Bangladesh"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 28427.0,
+     "got": 28427.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 4264.05,
+     "got": 4264.05
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 32691.05,
+     "got": 32691.05
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": false,
+   "all_correct": false
+  },
+  {
+   "file": "041_scan_noisy.jpg",
+   "category": "scan_noisy",
+   "status": "needs_review",
+   "seconds": 6.193,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024041",
+     "got": "INV-2024041"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-03-30",
+     "got": "2025-03-30"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Northwind Traders",
+     "got": "Northwind Traders"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Umbrella Retail",
+     "got": "Umbrella Retail"
+    },
+    "subtotal": {
+     "outcome": "empty",
+     "expected": 17800,
+     "got": null
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 1780.0,
+     "got": 1780.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 19580.0,
+     "got": 19580.0
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": false,
+   "all_correct": false
+  },
+  {
+   "file": "042_scan_noisy.jpg",
+   "category": "scan_noisy",
+   "status": "needs_review",
+   "seconds": 8.18,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024042",
+     "got": "SR-2024042"
+    },
+    "invoice_date": {
+     "outcome": "empty",
+     "expected": "2024-07-27",
+     "got": null
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Meghna Paper House",
+     "got": "Meghna Paper House"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Rupali Stores",
+     "got": "Rupali Stores"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 845.0,
+     "got": 845.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 42.25,
+     "got": 42.25
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 887.25,
+     "got": 887.25
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": false,
+   "all_correct": false
+  },
+  {
+   "file": "043_scan_small.png",
+   "category": "scan_small",
+   "status": "needs_review",
+   "seconds": 7.19,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024043",
+     "got": "BL-2024043"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-09-10",
+     "got": "2024-09-10"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Northwind Traders",
+     "got": "Northwind Traders"
+    },
+    "customer_name": {
+     "outcome": "wrong",
+     "expected": "Umbrella Retail",
+     "got": "UmbrellaRetail"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 2067.0,
+     "got": 2067.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 310.05,
+     "got": 310.05
+    },
+    "total": {
+     "outcome": "empty",
+     "expected": 2377.05,
+     "got": null
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": false
+  },
+  {
+   "file": "044_scan_small.png",
+   "category": "scan_small",
+   "status": "needs_review",
+   "seconds": 8.353,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "NW-2024044",
+     "got": "NW-2024044"
+    },
+    "invoice_date": {
+     "outcome": "empty",
+     "expected": "2024-03-14",
+     "got": null
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Sunrise Electronics Ltd",
+     "got": "Sunrise Electronics Ltd"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Umbrella Retail",
+     "got": "Umbrella Retail"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 3435,
+     "got": 3435.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 171.75,
+     "got": 171.75
+    },
+    "total": {
+     "outcome": "empty",
+     "expected": 3606.75,
+     "got": null
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "USD",
+     "got": "USD"
+    }
+   },
+   "line_items": false,
+   "all_correct": false
+  },
+  {
+   "file": "045_scan_small.png",
+   "category": "scan_small",
+   "status": "needs_review",
+   "seconds": 12.165,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024045",
+     "got": "INV-2024045"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-05-29",
+     "got": "2024-05-29"
+    },
+    "supplier_name": {
+     "outcome": "wrong",
+     "expected": "Kestrel Office Goods",
+     "got": "Kestrel OfficeGoods"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Umbrella Retail",
+     "got": "Umbrella Retail"
+    },
+    "subtotal": {
+     "outcome": "empty",
+     "expected": 8310.0,
+     "got": null
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 831.0,
+     "got": 831.0
+    },
+    "total": {
+     "outcome": "empty",
+     "expected": 9141.0,
+     "got": null
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": false
+  },
+  {
+   "file": "046_scan_small.png",
+   "category": "scan_small",
+   "status": "needs_review",
+   "seconds": 6.475,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024046",
+     "got": "BL-2024046"
+    },
+    "invoice_date": {
+     "outcome": "empty",
+     "expected": "2025-06-13",
+     "got": null
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Kestrel Office Goods",
+     "got": "Kestrel Office Goods"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Wayne Logistics",
+     "got": "Wayne Logistics"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 1025,
+     "got": 1025.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 51.25,
+     "got": 51.25
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 1076.25,
+     "got": 1076.25
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": false,
+   "all_correct": false
+  },
+  {
+   "file": "047_scan_small.png",
+   "category": "scan_small",
+   "status": "needs_review",
+   "seconds": 9.632,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024047",
+     "got": "INV-2024047"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-08-12",
+     "got": "2025-08-12"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Northwind Traders",
+     "got": "Northwind Traders"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Wayne Logistics",
+     "got": "Wayne Logistics"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 8346,
+     "got": 8346.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 1251.9,
+     "got": 1251.9
+    },
+    "total": {
+     "outcome": "empty",
+     "expected": 9597.9,
+     "got": null
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": false
+  },
+  {
+   "file": "048_scan_small.png",
+   "category": "scan_small",
+   "status": "needs_review",
+   "seconds": 6.006,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024048",
+     "got": "BL-2024048"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-06-08",
+     "got": "2024-06-08"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Meghna Paper House",
+     "got": "Meghna Paper House"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Wayne Logistics",
+     "got": "Wayne Logistics"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 5076.9,
+     "got": 5076.9
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 761.53,
+     "got": 761.53
+    },
+    "total": {
+     "outcome": "empty",
+     "expected": 5838.43,
+     "got": null
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": false
+  },
+  {
+   "file": "049_excel.xlsx",
+   "category": "excel",
+   "status": "completed",
+   "seconds": 0.374,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024049",
+     "got": "BL-2024049"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-06-24",
+     "got": "2024-06-24"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Delta Print Works",
+     "got": "Delta Print Works"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Umbrella Retail",
+     "got": "Umbrella Retail"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 4819.5,
+     "got": 4819.5
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 240.98,
+     "got": 240.98
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 5060.48,
+     "got": 5060.48
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "EUR",
+     "got": "EUR"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "050_excel.xlsx",
+   "category": "excel",
+   "status": "needs_review",
+   "seconds": 0.379,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024050",
+     "got": "BL-2024050"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-10-28",
+     "got": "2024-10-28"
+    },
+    "supplier_name": {
+     "outcome": "wrong",
+     "expected": "Meghna Paper House",
+     "got": "=== Sheet: Sheet1 ==="
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Initech Bangladesh",
+     "got": "Initech Bangladesh"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 11820,
+     "got": 11820.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 1182.0,
+     "got": 1182.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 13002.0,
+     "got": 13002.0
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": false
+  },
+  {
+   "file": "051_excel.xlsx",
+   "category": "excel",
+   "status": "needs_review",
+   "seconds": 0.52,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024051",
+     "got": "INV-2024051"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-10-31",
+     "got": "2024-10-31"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Kestrel Office Goods",
+     "got": "Kestrel Office Goods"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Rupali Stores",
+     "got": "Rupali Stores"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 3573.9,
+     "got": 3573.9
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 178.7,
+     "got": 178.7
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 3752.6,
+     "got": 3752.6
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "052_excel.xlsx",
+   "category": "excel",
+   "status": "completed",
+   "seconds": 0.464,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024052",
+     "got": "BL-2024052"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-01-14",
+     "got": "2024-01-14"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Blue River Textiles",
+     "got": "Blue River Textiles"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 50,
+     "got": 50.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 7.5,
+     "got": 7.5
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 57.5,
+     "got": 57.5
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "053_excel.xlsx",
+   "category": "excel",
+   "status": "needs_review",
+   "seconds": 0.46,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024053",
+     "got": "INV-2024053"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-07-07",
+     "got": "2024-07-07"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Sunrise Electronics Ltd",
+     "got": "Sunrise Electronics Ltd"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Globex Corporation",
+     "got": "Globex Corporation"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 2722.8,
+     "got": 2722.8
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 272.28,
+     "got": 272.28
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 2995.08,
+     "got": 2995.08
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "USD",
+     "got": "USD"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "054_excel.xlsx",
+   "category": "excel",
+   "status": "needs_review",
+   "seconds": 0.45,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "NW-2024054",
+     "got": "NW-2024054"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-09-15",
+     "got": "2024-09-15"
+    },
+    "supplier_name": {
+     "outcome": "wrong",
+     "expected": "Orion Hardware Co",
+     "got": "=== Sheet: Sheet1 ==="
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 6936.0,
+     "got": 6936.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 693.6,
+     "got": 693.6
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 7629.6,
+     "got": 7629.6
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": false
+  },
+  {
+   "file": "055_excel.xlsx",
+   "category": "excel",
+   "status": "completed",
+   "seconds": 0.58,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024055",
+     "got": "SR-2024055"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-02-02",
+     "got": "2025-02-02"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Sunrise Electronics Ltd",
+     "got": "Sunrise Electronics Ltd"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Rupali Stores",
+     "got": "Rupali Stores"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 2500.8,
+     "got": 2500.8
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 250.08,
+     "got": 250.08
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 2750.88,
+     "got": 2750.88
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "056_excel.xlsx",
+   "category": "excel",
+   "status": "completed",
+   "seconds": 0.411,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024056",
+     "got": "SR-2024056"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-01-26",
+     "got": "2025-01-26"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Padma Food Supplies",
+     "got": "Padma Food Supplies"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Globex Corporation",
+     "got": "Globex Corporation"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 3688.8,
+     "got": 3688.8
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 184.44,
+     "got": 184.44
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 3873.24,
+     "got": 3873.24
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "057_csv.csv",
+   "category": "csv",
+   "status": "completed",
+   "seconds": 0.398,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "SR-2024057",
+     "got": "SR-2024057"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-06-03",
+     "got": "2025-06-03"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Delta Print Works",
+     "got": "Delta Print Works"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Globex Corporation",
+     "got": "Globex Corporation"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 1071.0,
+     "got": 1071.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 160.65,
+     "got": 160.65
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 1231.65,
+     "got": 1231.65
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "058_csv.csv",
+   "category": "csv",
+   "status": "completed",
+   "seconds": 0.521,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024058",
+     "got": "INV-2024058"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-09-03",
+     "got": "2024-09-03"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Delta Print Works",
+     "got": "Delta Print Works"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Initech Bangladesh",
+     "got": "Initech Bangladesh"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 449.7,
+     "got": 449.7
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 44.97,
+     "got": 44.97
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 494.67,
+     "got": 494.67
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "USD",
+     "got": "USD"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "059_csv.csv",
+   "category": "csv",
+   "status": "completed",
+   "seconds": 0.506,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "NW-2024059",
+     "got": "NW-2024059"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-05-07",
+     "got": "2025-05-07"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Padma Food Supplies",
+     "got": "Padma Food Supplies"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Umbrella Retail",
+     "got": "Umbrella Retail"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 5276.3,
+     "got": 5276.3
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 263.81,
+     "got": 263.81
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 5540.11,
+     "got": 5540.11
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "060_csv.csv",
+   "category": "csv",
+   "status": "completed",
+   "seconds": 0.335,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "BL-2024060",
+     "got": "BL-2024060"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-06-12",
+     "got": "2025-06-12"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Sunrise Electronics Ltd",
+     "got": "Sunrise Electronics Ltd"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 16490.4,
+     "got": 16490.4
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 1649.04,
+     "got": 1649.04
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 18139.44,
+     "got": 18139.44
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "061_csv.csv",
+   "category": "csv",
+   "status": "completed",
+   "seconds": 0.333,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "NW-2024061",
+     "got": "NW-2024061"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-02-19",
+     "got": "2025-02-19"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Delta Print Works",
+     "got": "Delta Print Works"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Globex Corporation",
+     "got": "Globex Corporation"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 6517.0,
+     "got": 6517.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 325.85,
+     "got": 325.85
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 6842.85,
+     "got": 6842.85
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "062_csv.csv",
+   "category": "csv",
+   "status": "completed",
+   "seconds": 0.335,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "NW-2024062",
+     "got": "NW-2024062"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-03-08",
+     "got": "2024-03-08"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Sunrise Electronics Ltd",
+     "got": "Sunrise Electronics Ltd"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Wayne Logistics",
+     "got": "Wayne Logistics"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 2649.0,
+     "got": 2649.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 264.9,
+     "got": 264.9
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 2913.9,
+     "got": 2913.9
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "063_csv.csv",
+   "category": "csv",
+   "status": "completed",
+   "seconds": 0.329,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024063",
+     "got": "INV-2024063"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2024-09-24",
+     "got": "2024-09-24"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Northwind Traders",
+     "got": "Northwind Traders"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Shapla Enterprise",
+     "got": "Shapla Enterprise"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 300,
+     "got": 300.0
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 30.0,
+     "got": 30.0
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 330.0,
+     "got": 330.0
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "GBP",
+     "got": "GBP"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "064_csv.csv",
+   "category": "csv",
+   "status": "completed",
+   "seconds": 0.343,
+   "error": null,
+   "fields": {
+    "invoice_number": {
+     "outcome": "correct",
+     "expected": "INV-2024064",
+     "got": "INV-2024064"
+    },
+    "invoice_date": {
+     "outcome": "correct",
+     "expected": "2025-02-01",
+     "got": "2025-02-01"
+    },
+    "supplier_name": {
+     "outcome": "correct",
+     "expected": "Kestrel Office Goods",
+     "got": "Kestrel Office Goods"
+    },
+    "customer_name": {
+     "outcome": "correct",
+     "expected": "Rupali Stores",
+     "got": "Rupali Stores"
+    },
+    "subtotal": {
+     "outcome": "correct",
+     "expected": 11798.5,
+     "got": 11798.5
+    },
+    "tax": {
+     "outcome": "correct",
+     "expected": 589.93,
+     "got": 589.93
+    },
+    "total": {
+     "outcome": "correct",
+     "expected": 12388.43,
+     "got": 12388.43
+    },
+    "currency": {
+     "outcome": "correct",
+     "expected": "BDT",
+     "got": "BDT"
+    }
+   },
+   "line_items": true,
+   "all_correct": true
+  },
+  {
+   "file": "broken_truncated.pdf",
+   "category": "broken",
+   "status": "failed",
+   "seconds": 0.06,
+   "error": "PDF has no pages"
+  },
+  {
+   "file": "broken_renamed.png",
+   "category": "broken",
+   "status": "failed",
+   "seconds": 0.055,
+   "error": "File content does not match extension '.png' (corrupted or renamed file)"
+  },
+  {
+   "file": "broken_empty.csv",
+   "category": "broken",
+   "status": "failed",
+   "seconds": 0.059,
+   "error": "File is empty"
+  },
+  {
+   "file": "broken_garbage.xlsx",
+   "category": "broken",
+   "status": "failed",
+   "seconds": 0.055,
+   "error": "Corrupted or unreadable spreadsheet: File is not a zip file"
+  }
+ ]
+}

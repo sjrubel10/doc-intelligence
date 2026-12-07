@@ -1,0 +1,13 @@
+INVOICE,,,
+Vendor: Delta Print Works,,,
+Invoice # SR-2024057,,,
+Date: 2025-06-03,,,
+Bill To: Globex Corporation,,,
+Currency: GBP,,,
+Description,Qty,Unit price,Amount
+USB cable,6,99.90,599.40
+Desk lamp,6,12.00,72.00
+Basmati rice bag,4,99.90,399.60
+,,Sub Total,"1,071.00"
+,,VAT (15%),160.65
+,,Invoice Total,"1,231.65"

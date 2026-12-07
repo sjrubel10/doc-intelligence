@@ -1,0 +1,2180 @@
+[
+ {
+  "file": "001_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "INV-2024001",
+   "invoice_date": "2024-01-26",
+   "supplier_name": "Meghna Paper House",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 1590,
+   "tax": 159.0,
+   "total": 1749.0,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "Toner cartridge",
+     "quantity": 3,
+     "unit_price": 480,
+     "amount": 1440
+    },
+    {
+     "description": "Office chair",
+     "quantity": 6,
+     "unit_price": 25,
+     "amount": 150
+    }
+   ]
+  }
+ },
+ {
+  "file": "002_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "SR-2024002",
+   "invoice_date": "2024-09-28",
+   "supplier_name": "Orion Hardware Co",
+   "customer_name": "Rupali Stores",
+   "subtotal": 17300,
+   "tax": 1730.0,
+   "total": 19030.0,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "LED panel",
+     "quantity": 10,
+     "unit_price": 480,
+     "amount": 4800
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": 10,
+     "unit_price": 1250,
+     "amount": 12500
+    }
+   ]
+  }
+ },
+ {
+  "file": "003_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "BL-2024003",
+   "invoice_date": "2025-01-05",
+   "supplier_name": "Meghna Paper House",
+   "customer_name": "Wayne Logistics",
+   "subtotal": 13.5,
+   "tax": 0.68,
+   "total": 14.18,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "Desk lamp",
+     "quantity": 3,
+     "unit_price": 4.5,
+     "amount": 13.5
+    }
+   ]
+  }
+ },
+ {
+  "file": "004_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "BL-2024004",
+   "invoice_date": "2024-04-01",
+   "supplier_name": "Northwind Traders",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 200,
+   "tax": 20.0,
+   "total": 220.0,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "Basmati rice bag",
+     "quantity": 8,
+     "unit_price": 25,
+     "amount": 200
+    }
+   ]
+  }
+ },
+ {
+  "file": "005_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "BL-2024005",
+   "invoice_date": "2024-02-04",
+   "supplier_name": "Blue River Textiles",
+   "customer_name": "Rupali Stores",
+   "subtotal": 1411.5,
+   "tax": 141.15,
+   "total": 1552.65,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "Cotton roll",
+     "quantity": 7,
+     "unit_price": 4.5,
+     "amount": 31.5
+    },
+    {
+     "description": "Office chair",
+     "quantity": 8,
+     "unit_price": 4.5,
+     "amount": 36.0
+    },
+    {
+     "description": "USB cable",
+     "quantity": 8,
+     "unit_price": 150,
+     "amount": 1200
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 12,
+     "unit_price": 12,
+     "amount": 144
+    }
+   ]
+  }
+ },
+ {
+  "file": "006_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "BL-2024006",
+   "invoice_date": "2025-01-30",
+   "supplier_name": "Delta Print Works",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 9300,
+   "tax": 1395.0,
+   "total": 10695.0,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "Desk lamp",
+     "quantity": 10,
+     "unit_price": 25,
+     "amount": 250
+    },
+    {
+     "description": "Basmati rice bag",
+     "quantity": 12,
+     "unit_price": 25,
+     "amount": 300
+    },
+    {
+     "description": "A4 paper ream",
+     "quantity": 7,
+     "unit_price": 1250,
+     "amount": 8750
+    }
+   ]
+  }
+ },
+ {
+  "file": "007_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "INV-2024007",
+   "invoice_date": "2024-03-27",
+   "supplier_name": "Sunrise Electronics Ltd",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 14019.9,
+   "tax": 701.0,
+   "total": 14720.9,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "Cotton roll",
+     "quantity": 12,
+     "unit_price": 480,
+     "amount": 5760
+    },
+    {
+     "description": "Printed flyer",
+     "quantity": 7,
+     "unit_price": 480,
+     "amount": 3360
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": 3,
+     "unit_price": 480,
+     "amount": 1440
+    },
+    {
+     "description": "Basmati rice bag",
+     "quantity": 7,
+     "unit_price": 480,
+     "amount": 3360
+    },
+    {
+     "description": "LED panel",
+     "quantity": 1,
+     "unit_price": 99.9,
+     "amount": 99.9
+    }
+   ]
+  }
+ },
+ {
+  "file": "008_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "NW-2024008",
+   "invoice_date": "2024-09-29",
+   "supplier_name": "Padma Food Supplies",
+   "customer_name": "Initech Bangladesh",
+   "subtotal": 27.0,
+   "tax": 4.05,
+   "total": 31.05,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "USB cable",
+     "quantity": 6,
+     "unit_price": 4.5,
+     "amount": 27.0
+    }
+   ]
+  }
+ },
+ {
+  "file": "009_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "SR-2024009",
+   "invoice_date": "2024-03-11",
+   "supplier_name": "Orion Hardware Co",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 4800,
+   "tax": 240.0,
+   "total": 5040.0,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Basmati rice bag",
+     "quantity": 2,
+     "unit_price": 480,
+     "amount": 960
+    },
+    {
+     "description": "Toner cartridge",
+     "quantity": 8,
+     "unit_price": 480,
+     "amount": 3840
+    }
+   ]
+  }
+ },
+ {
+  "file": "010_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "INV-2024010",
+   "invoice_date": "2025-01-04",
+   "supplier_name": "Kestrel Office Goods",
+   "customer_name": "Rupali Stores",
+   "subtotal": 2880,
+   "tax": 288.0,
+   "total": 3168.0,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "Toner cartridge",
+     "quantity": 6,
+     "unit_price": 480,
+     "amount": 2880
+    }
+   ]
+  }
+ },
+ {
+  "file": "011_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "BL-2024011",
+   "invoice_date": "2024-08-14",
+   "supplier_name": "Meghna Paper House",
+   "customer_name": "Initech Bangladesh",
+   "subtotal": 908.1,
+   "tax": 45.41,
+   "total": 953.51,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "Steel bracket",
+     "quantity": 9,
+     "unit_price": 99.9,
+     "amount": 899.1
+    },
+    {
+     "description": "A4 paper ream",
+     "quantity": 2,
+     "unit_price": 4.5,
+     "amount": 9.0
+    }
+   ]
+  }
+ },
+ {
+  "file": "012_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "SR-2024012",
+   "invoice_date": "2024-02-10",
+   "supplier_name": "Orion Hardware Co",
+   "customer_name": "Globex Corporation",
+   "subtotal": 5204.2,
+   "tax": 260.21,
+   "total": 5464.41,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "Basmati rice bag",
+     "quantity": 4,
+     "unit_price": 25,
+     "amount": 100
+    },
+    {
+     "description": "Cotton roll",
+     "quantity": 1,
+     "unit_price": 1250,
+     "amount": 1250
+    },
+    {
+     "description": "LED panel",
+     "quantity": 8,
+     "unit_price": 99.9,
+     "amount": 799.2
+    },
+    {
+     "description": "Printed flyer",
+     "quantity": 6,
+     "unit_price": 480,
+     "amount": 2880
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 7,
+     "unit_price": 25,
+     "amount": 175
+    }
+   ]
+  }
+ },
+ {
+  "file": "013_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "BL-2024013",
+   "invoice_date": "2024-05-21",
+   "supplier_name": "Kestrel Office Goods",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 1545.0,
+   "tax": 231.75,
+   "total": 1776.75,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "Toner cartridge",
+     "quantity": 10,
+     "unit_price": 4.5,
+     "amount": 45.0
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": 10,
+     "unit_price": 150,
+     "amount": 1500
+    }
+   ]
+  }
+ },
+ {
+  "file": "014_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "INV-2024014",
+   "invoice_date": "2025-01-13",
+   "supplier_name": "Delta Print Works",
+   "customer_name": "Wayne Logistics",
+   "subtotal": 1218.9,
+   "tax": 182.84,
+   "total": 1401.74,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "Printed flyer",
+     "quantity": 10,
+     "unit_price": 12,
+     "amount": 120
+    },
+    {
+     "description": "A4 paper ream",
+     "quantity": 11,
+     "unit_price": 99.9,
+     "amount": 1098.9
+    }
+   ]
+  }
+ },
+ {
+  "file": "015_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "BL-2024015",
+   "invoice_date": "2024-08-03",
+   "supplier_name": "Blue River Textiles",
+   "customer_name": "Wayne Logistics",
+   "subtotal": 5280,
+   "tax": 528.0,
+   "total": 5808.0,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "LED panel",
+     "quantity": 11,
+     "unit_price": 480,
+     "amount": 5280
+    }
+   ]
+  }
+ },
+ {
+  "file": "016_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "SR-2024016",
+   "invoice_date": "2025-04-17",
+   "supplier_name": "Blue River Textiles",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 4800,
+   "tax": 240.0,
+   "total": 5040.0,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "USB cable",
+     "quantity": 10,
+     "unit_price": 480,
+     "amount": 4800
+    }
+   ]
+  }
+ },
+ {
+  "file": "017_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "NW-2024017",
+   "invoice_date": "2024-10-28",
+   "supplier_name": "Sunrise Electronics Ltd",
+   "customer_name": "Globex Corporation",
+   "subtotal": 326.0,
+   "tax": 16.3,
+   "total": 342.3,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "USB cable",
+     "quantity": 5,
+     "unit_price": 12,
+     "amount": 60
+    },
+    {
+     "description": "LED panel",
+     "quantity": 5,
+     "unit_price": 25,
+     "amount": 125
+    },
+    {
+     "description": "Office chair",
+     "quantity": 11,
+     "unit_price": 12,
+     "amount": 132
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": 2,
+     "unit_price": 4.5,
+     "amount": 9.0
+    }
+   ]
+  }
+ },
+ {
+  "file": "018_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "SR-2024018",
+   "invoice_date": "2024-10-16",
+   "supplier_name": "Blue River Textiles",
+   "customer_name": "Initech Bangladesh",
+   "subtotal": 1068,
+   "tax": 53.4,
+   "total": 1121.4,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "Steel bracket",
+     "quantity": 9,
+     "unit_price": 12,
+     "amount": 108
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 2,
+     "unit_price": 480,
+     "amount": 960
+    }
+   ]
+  }
+ },
+ {
+  "file": "019_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "NW-2024019",
+   "invoice_date": "2024-03-19",
+   "supplier_name": "Meghna Paper House",
+   "customer_name": "Initech Bangladesh",
+   "subtotal": 8750,
+   "tax": 1312.5,
+   "total": 10062.5,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "USB cable",
+     "quantity": 7,
+     "unit_price": 1250,
+     "amount": 8750
+    }
+   ]
+  }
+ },
+ {
+  "file": "020_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "BL-2024020",
+   "invoice_date": "2024-06-06",
+   "supplier_name": "Blue River Textiles",
+   "customer_name": "Umbrella Retail",
+   "subtotal": 1475,
+   "tax": 73.75,
+   "total": 1548.75,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "LED panel",
+     "quantity": 3,
+     "unit_price": 25,
+     "amount": 75
+    },
+    {
+     "description": "USB cable",
+     "quantity": 1,
+     "unit_price": 150,
+     "amount": 150
+    },
+    {
+     "description": "Cotton roll",
+     "quantity": 1,
+     "unit_price": 1250,
+     "amount": 1250
+    }
+   ]
+  }
+ },
+ {
+  "file": "021_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "BL-2024021",
+   "invoice_date": "2024-01-31",
+   "supplier_name": "Kestrel Office Goods",
+   "customer_name": "Umbrella Retail",
+   "subtotal": 8750,
+   "tax": 875.0,
+   "total": 9625.0,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "Basmati rice bag",
+     "quantity": 7,
+     "unit_price": 1250,
+     "amount": 8750
+    }
+   ]
+  }
+ },
+ {
+  "file": "022_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "SR-2024022",
+   "invoice_date": "2025-03-11",
+   "supplier_name": "Kestrel Office Goods",
+   "customer_name": "Wayne Logistics",
+   "subtotal": 8270,
+   "tax": 413.5,
+   "total": 8683.5,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Desk lamp",
+     "quantity": 4,
+     "unit_price": 1250,
+     "amount": 5000
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": 4,
+     "unit_price": 480,
+     "amount": 1920
+    },
+    {
+     "description": "Office chair",
+     "quantity": 9,
+     "unit_price": 150,
+     "amount": 1350
+    }
+   ]
+  }
+ },
+ {
+  "file": "023_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "INV-2024023",
+   "invoice_date": "2024-11-25",
+   "supplier_name": "Kestrel Office Goods",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 1975,
+   "tax": 296.25,
+   "total": 2271.25,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "Toner cartridge",
+     "quantity": 7,
+     "unit_price": 25,
+     "amount": 175
+    },
+    {
+     "description": "Office chair",
+     "quantity": 12,
+     "unit_price": 150,
+     "amount": 1800
+    }
+   ]
+  }
+ },
+ {
+  "file": "024_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "SR-2024024",
+   "invoice_date": "2025-08-06",
+   "supplier_name": "Orion Hardware Co",
+   "customer_name": "Rupali Stores",
+   "subtotal": 15009.0,
+   "tax": 750.45,
+   "total": 15759.45,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "USB cable",
+     "quantity": 12,
+     "unit_price": 1250,
+     "amount": 15000
+    },
+    {
+     "description": "Toner cartridge",
+     "quantity": 2,
+     "unit_price": 4.5,
+     "amount": 9.0
+    }
+   ]
+  }
+ },
+ {
+  "file": "025_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "NW-2024025",
+   "invoice_date": "2024-05-30",
+   "supplier_name": "Sunrise Electronics Ltd",
+   "customer_name": "Globex Corporation",
+   "subtotal": 6945,
+   "tax": 347.25,
+   "total": 7292.25,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "Printed flyer",
+     "quantity": 3,
+     "unit_price": 480,
+     "amount": 1440
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 9,
+     "unit_price": 25,
+     "amount": 225
+    },
+    {
+     "description": "Cotton roll",
+     "quantity": 8,
+     "unit_price": 480,
+     "amount": 3840
+    },
+    {
+     "description": "Office chair",
+     "quantity": 3,
+     "unit_price": 480,
+     "amount": 1440
+    }
+   ]
+  }
+ },
+ {
+  "file": "026_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "SR-2024026",
+   "invoice_date": "2024-01-05",
+   "supplier_name": "Delta Print Works",
+   "customer_name": "Wayne Logistics",
+   "subtotal": 5333.8,
+   "tax": 533.38,
+   "total": 5867.18,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Cotton roll",
+     "quantity": 6,
+     "unit_price": 99.9,
+     "amount": 599.4
+    },
+    {
+     "description": "Printed flyer",
+     "quantity": 5,
+     "unit_price": 150,
+     "amount": 750
+    },
+    {
+     "description": "LED panel",
+     "quantity": 6,
+     "unit_price": 99.9,
+     "amount": 599.4
+    },
+    {
+     "description": "Basmati rice bag",
+     "quantity": 1,
+     "unit_price": 25,
+     "amount": 25
+    },
+    {
+     "description": "Toner cartridge",
+     "quantity": 7,
+     "unit_price": 480,
+     "amount": 3360
+    }
+   ]
+  }
+ },
+ {
+  "file": "027_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "INV-2024027",
+   "invoice_date": "2024-03-05",
+   "supplier_name": "Delta Print Works",
+   "customer_name": "Initech Bangladesh",
+   "subtotal": 4764,
+   "tax": 714.6,
+   "total": 5478.6,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "Steel bracket",
+     "quantity": 9,
+     "unit_price": 480,
+     "amount": 4320
+    },
+    {
+     "description": "LED panel",
+     "quantity": 8,
+     "unit_price": 12,
+     "amount": 96
+    },
+    {
+     "description": "Basmati rice bag",
+     "quantity": 4,
+     "unit_price": 12,
+     "amount": 48
+    },
+    {
+     "description": "Cotton roll",
+     "quantity": 2,
+     "unit_price": 150,
+     "amount": 300
+    }
+   ]
+  }
+ },
+ {
+  "file": "028_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "BL-2024028",
+   "invoice_date": "2024-07-13",
+   "supplier_name": "Sunrise Electronics Ltd",
+   "customer_name": "Umbrella Retail",
+   "subtotal": 367,
+   "tax": 55.05,
+   "total": 422.05,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "USB cable",
+     "quantity": 5,
+     "unit_price": 12,
+     "amount": 60
+    },
+    {
+     "description": "Basmati rice bag",
+     "quantity": 7,
+     "unit_price": 25,
+     "amount": 175
+    },
+    {
+     "description": "Office chair",
+     "quantity": 11,
+     "unit_price": 12,
+     "amount": 132
+    }
+   ]
+  }
+ },
+ {
+  "file": "029_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "INV-2024029",
+   "invoice_date": "2024-12-08",
+   "supplier_name": "Blue River Textiles",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 5000,
+   "tax": 750.0,
+   "total": 5750.0,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "Office chair",
+     "quantity": 4,
+     "unit_price": 1250,
+     "amount": 5000
+    }
+   ]
+  }
+ },
+ {
+  "file": "030_digital_pdf.pdf",
+  "category": "digital_pdf",
+  "expected": {
+   "invoice_number": "BL-2024030",
+   "invoice_date": "2025-04-01",
+   "supplier_name": "Meghna Paper House",
+   "customer_name": "Initech Bangladesh",
+   "subtotal": 4665.9,
+   "tax": 233.29,
+   "total": 4899.19,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Office chair",
+     "quantity": 1,
+     "unit_price": 99.9,
+     "amount": 99.9
+    },
+    {
+     "description": "LED panel",
+     "quantity": 6,
+     "unit_price": 480,
+     "amount": 2880
+    },
+    {
+     "description": "Printed flyer",
+     "quantity": 3,
+     "unit_price": 12,
+     "amount": 36
+    },
+    {
+     "description": "Cotton roll",
+     "quantity": 11,
+     "unit_price": 150,
+     "amount": 1650
+    }
+   ]
+  }
+ },
+ {
+  "file": "031_scan_clean.png",
+  "category": "scan_clean",
+  "expected": {
+   "invoice_number": "SR-2024031",
+   "invoice_date": "2024-04-29",
+   "supplier_name": "Delta Print Works",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 11799.4,
+   "tax": 1179.94,
+   "total": 12979.34,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "A4 paper ream",
+     "quantity": 10,
+     "unit_price": 480,
+     "amount": 4800
+    },
+    {
+     "description": "LED panel",
+     "quantity": 5,
+     "unit_price": 1250,
+     "amount": 6250
+    },
+    {
+     "description": "Office chair",
+     "quantity": 6,
+     "unit_price": 99.9,
+     "amount": 599.4
+    },
+    {
+     "description": "Toner cartridge",
+     "quantity": 6,
+     "unit_price": 25,
+     "amount": 150
+    }
+   ]
+  }
+ },
+ {
+  "file": "032_scan_clean.png",
+  "category": "scan_clean",
+  "expected": {
+   "invoice_number": "INV-2024032",
+   "invoice_date": "2025-03-06",
+   "supplier_name": "Padma Food Supplies",
+   "customer_name": "Umbrella Retail",
+   "subtotal": 21382,
+   "tax": 3207.3,
+   "total": 24589.3,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Toner cartridge",
+     "quantity": 11,
+     "unit_price": 12,
+     "amount": 132
+    },
+    {
+     "description": "Printed flyer",
+     "quantity": 7,
+     "unit_price": 1250,
+     "amount": 8750
+    },
+    {
+     "description": "Cotton roll",
+     "quantity": 10,
+     "unit_price": 1250,
+     "amount": 12500
+    }
+   ]
+  }
+ },
+ {
+  "file": "033_scan_clean.png",
+  "category": "scan_clean",
+  "expected": {
+   "invoice_number": "INV-2024033",
+   "invoice_date": "2025-05-23",
+   "supplier_name": "Padma Food Supplies",
+   "customer_name": "Wayne Logistics",
+   "subtotal": 3155,
+   "tax": 473.25,
+   "total": 3628.25,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "LED panel",
+     "quantity": 11,
+     "unit_price": 25,
+     "amount": 275
+    },
+    {
+     "description": "Cotton roll",
+     "quantity": 6,
+     "unit_price": 480,
+     "amount": 2880
+    }
+   ]
+  }
+ },
+ {
+  "file": "034_scan_clean.png",
+  "category": "scan_clean",
+  "expected": {
+   "invoice_number": "INV-2024034",
+   "invoice_date": "2024-08-01",
+   "supplier_name": "Blue River Textiles",
+   "customer_name": "Globex Corporation",
+   "subtotal": 6635.7,
+   "tax": 663.57,
+   "total": 7299.27,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "LED panel",
+     "quantity": 12,
+     "unit_price": 480,
+     "amount": 5760
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 10,
+     "unit_price": 4.5,
+     "amount": 45.0
+    },
+    {
+     "description": "Basmati rice bag",
+     "quantity": 8,
+     "unit_price": 99.9,
+     "amount": 799.2
+    },
+    {
+     "description": "Office chair",
+     "quantity": 7,
+     "unit_price": 4.5,
+     "amount": 31.5
+    }
+   ]
+  }
+ },
+ {
+  "file": "035_scan_clean.png",
+  "category": "scan_clean",
+  "expected": {
+   "invoice_number": "SR-2024035",
+   "invoice_date": "2025-03-30",
+   "supplier_name": "Sunrise Electronics Ltd",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 14058.5,
+   "tax": 2108.78,
+   "total": 16167.28,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Printed flyer",
+     "quantity": 11,
+     "unit_price": 1250,
+     "amount": 13750
+    },
+    {
+     "description": "USB cable",
+     "quantity": 7,
+     "unit_price": 4.5,
+     "amount": 31.5
+    },
+    {
+     "description": "A4 paper ream",
+     "quantity": 10,
+     "unit_price": 25,
+     "amount": 250
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": 6,
+     "unit_price": 4.5,
+     "amount": 27.0
+    }
+   ]
+  }
+ },
+ {
+  "file": "036_scan_clean.png",
+  "category": "scan_clean",
+  "expected": {
+   "invoice_number": "INV-2024036",
+   "invoice_date": "2024-08-28",
+   "supplier_name": "Sunrise Electronics Ltd",
+   "customer_name": "Umbrella Retail",
+   "subtotal": 1200,
+   "tax": 60.0,
+   "total": 1260.0,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "A4 paper ream",
+     "quantity": 8,
+     "unit_price": 150,
+     "amount": 1200
+    }
+   ]
+  }
+ },
+ {
+  "file": "037_scan_noisy.jpg",
+  "category": "scan_noisy",
+  "expected": {
+   "invoice_number": "BL-2024037",
+   "invoice_date": "2025-05-08",
+   "supplier_name": "Meghna Paper House",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 5598,
+   "tax": 839.7,
+   "total": 6437.7,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "Desk lamp",
+     "quantity": 12,
+     "unit_price": 150,
+     "amount": 1800
+    },
+    {
+     "description": "Office chair",
+     "quantity": 3,
+     "unit_price": 1250,
+     "amount": 3750
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": 4,
+     "unit_price": 12,
+     "amount": 48
+    }
+   ]
+  }
+ },
+ {
+  "file": "038_scan_noisy.jpg",
+  "category": "scan_noisy",
+  "expected": {
+   "invoice_number": "NW-2024038",
+   "invoice_date": "2024-09-17",
+   "supplier_name": "Kestrel Office Goods",
+   "customer_name": "Umbrella Retail",
+   "subtotal": 6098.7,
+   "tax": 609.87,
+   "total": 6708.57,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "A4 paper ream",
+     "quantity": 3,
+     "unit_price": 99.9,
+     "amount": 299.7
+    },
+    {
+     "description": "Cotton roll",
+     "quantity": 10,
+     "unit_price": 480,
+     "amount": 4800
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 10,
+     "unit_price": 99.9,
+     "amount": 999.0
+    }
+   ]
+  }
+ },
+ {
+  "file": "039_scan_noisy.jpg",
+  "category": "scan_noisy",
+  "expected": {
+   "invoice_number": "SR-2024039",
+   "invoice_date": "2025-01-14",
+   "supplier_name": "Orion Hardware Co",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 6829.5,
+   "tax": 341.48,
+   "total": 7170.98,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "Steel bracket",
+     "quantity": 10,
+     "unit_price": 150,
+     "amount": 1500
+    },
+    {
+     "description": "Office chair",
+     "quantity": 11,
+     "unit_price": 4.5,
+     "amount": 49.5
+    },
+    {
+     "description": "Toner cartridge",
+     "quantity": 11,
+     "unit_price": 480,
+     "amount": 5280
+    }
+   ]
+  }
+ },
+ {
+  "file": "040_scan_noisy.jpg",
+  "category": "scan_noisy",
+  "expected": {
+   "invoice_number": "SR-2024040",
+   "invoice_date": "2024-07-31",
+   "supplier_name": "Blue River Textiles",
+   "customer_name": "Initech Bangladesh",
+   "subtotal": 28427.0,
+   "tax": 4264.05,
+   "total": 32691.05,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "A4 paper ream",
+     "quantity": 12,
+     "unit_price": 1250,
+     "amount": 15000
+    },
+    {
+     "description": "USB cable",
+     "quantity": 6,
+     "unit_price": 150,
+     "amount": 900
+    },
+    {
+     "description": "Cotton roll",
+     "quantity": 10,
+     "unit_price": 1250,
+     "amount": 12500
+    },
+    {
+     "description": "Office chair",
+     "quantity": 6,
+     "unit_price": 4.5,
+     "amount": 27.0
+    }
+   ]
+  }
+ },
+ {
+  "file": "041_scan_noisy.jpg",
+  "category": "scan_noisy",
+  "expected": {
+   "invoice_number": "INV-2024041",
+   "invoice_date": "2025-03-30",
+   "supplier_name": "Northwind Traders",
+   "customer_name": "Umbrella Retail",
+   "subtotal": 17800,
+   "tax": 1780.0,
+   "total": 19580.0,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "Steel bracket",
+     "quantity": 8,
+     "unit_price": 1250,
+     "amount": 10000
+    },
+    {
+     "description": "Printed flyer",
+     "quantity": 12,
+     "unit_price": 25,
+     "amount": 300
+    },
+    {
+     "description": "LED panel",
+     "quantity": 6,
+     "unit_price": 1250,
+     "amount": 7500
+    }
+   ]
+  }
+ },
+ {
+  "file": "042_scan_noisy.jpg",
+  "category": "scan_noisy",
+  "expected": {
+   "invoice_number": "SR-2024042",
+   "invoice_date": "2024-07-27",
+   "supplier_name": "Meghna Paper House",
+   "customer_name": "Rupali Stores",
+   "subtotal": 845.0,
+   "tax": 42.25,
+   "total": 887.25,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "USB cable",
+     "quantity": 5,
+     "unit_price": 25,
+     "amount": 125
+    },
+    {
+     "description": "Cotton roll",
+     "quantity": 3,
+     "unit_price": 25,
+     "amount": 75
+    },
+    {
+     "description": "A4 paper ream",
+     "quantity": 4,
+     "unit_price": 150,
+     "amount": 600
+    },
+    {
+     "description": "LED panel",
+     "quantity": 1,
+     "unit_price": 4.5,
+     "amount": 4.5
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 9,
+     "unit_price": 4.5,
+     "amount": 40.5
+    }
+   ]
+  }
+ },
+ {
+  "file": "043_scan_small.png",
+  "category": "scan_small",
+  "expected": {
+   "invoice_number": "BL-2024043",
+   "invoice_date": "2024-09-10",
+   "supplier_name": "Northwind Traders",
+   "customer_name": "Umbrella Retail",
+   "subtotal": 2067.0,
+   "tax": 310.05,
+   "total": 2377.05,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Steel bracket",
+     "quantity": 5,
+     "unit_price": 99.9,
+     "amount": 499.5
+    },
+    {
+     "description": "Basmati rice bag",
+     "quantity": 2,
+     "unit_price": 480,
+     "amount": 960
+    },
+    {
+     "description": "A4 paper ream",
+     "quantity": 9,
+     "unit_price": 12,
+     "amount": 108
+    },
+    {
+     "description": "Toner cartridge",
+     "quantity": 5,
+     "unit_price": 99.9,
+     "amount": 499.5
+    }
+   ]
+  }
+ },
+ {
+  "file": "044_scan_small.png",
+  "category": "scan_small",
+  "expected": {
+   "invoice_number": "NW-2024044",
+   "invoice_date": "2024-03-14",
+   "supplier_name": "Sunrise Electronics Ltd",
+   "customer_name": "Umbrella Retail",
+   "subtotal": 3435,
+   "tax": 171.75,
+   "total": 3606.75,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "USB cable",
+     "quantity": 3,
+     "unit_price": 25,
+     "amount": 75
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 2,
+     "unit_price": 12,
+     "amount": 24
+    },
+    {
+     "description": "Office chair",
+     "quantity": 5,
+     "unit_price": 480,
+     "amount": 2400
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": 3,
+     "unit_price": 12,
+     "amount": 36
+    },
+    {
+     "description": "LED panel",
+     "quantity": 6,
+     "unit_price": 150,
+     "amount": 900
+    }
+   ]
+  }
+ },
+ {
+  "file": "045_scan_small.png",
+  "category": "scan_small",
+  "expected": {
+   "invoice_number": "INV-2024045",
+   "invoice_date": "2024-05-29",
+   "supplier_name": "Kestrel Office Goods",
+   "customer_name": "Umbrella Retail",
+   "subtotal": 8310.0,
+   "tax": 831.0,
+   "total": 9141.0,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "USB cable",
+     "quantity": 2,
+     "unit_price": 12,
+     "amount": 24
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": 10,
+     "unit_price": 480,
+     "amount": 4800
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 6,
+     "unit_price": 12,
+     "amount": 72
+    },
+    {
+     "description": "Cotton roll",
+     "quantity": 12,
+     "unit_price": 4.5,
+     "amount": 54.0
+    },
+    {
+     "description": "Basmati rice bag",
+     "quantity": 7,
+     "unit_price": 480,
+     "amount": 3360
+    }
+   ]
+  }
+ },
+ {
+  "file": "046_scan_small.png",
+  "category": "scan_small",
+  "expected": {
+   "invoice_number": "BL-2024046",
+   "invoice_date": "2025-06-13",
+   "supplier_name": "Kestrel Office Goods",
+   "customer_name": "Wayne Logistics",
+   "subtotal": 1025,
+   "tax": 51.25,
+   "total": 1076.25,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "A4 paper ream",
+     "quantity": 5,
+     "unit_price": 25,
+     "amount": 125
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 6,
+     "unit_price": 150,
+     "amount": 900
+    }
+   ]
+  }
+ },
+ {
+  "file": "047_scan_small.png",
+  "category": "scan_small",
+  "expected": {
+   "invoice_number": "INV-2024047",
+   "invoice_date": "2025-08-12",
+   "supplier_name": "Northwind Traders",
+   "customer_name": "Wayne Logistics",
+   "subtotal": 8346,
+   "tax": 1251.9,
+   "total": 9597.9,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Cotton roll",
+     "quantity": 3,
+     "unit_price": 12,
+     "amount": 36
+    },
+    {
+     "description": "A4 paper ream",
+     "quantity": 3,
+     "unit_price": 25,
+     "amount": 75
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": 10,
+     "unit_price": 480,
+     "amount": 4800
+    },
+    {
+     "description": "Office chair",
+     "quantity": 7,
+     "unit_price": 480,
+     "amount": 3360
+    },
+    {
+     "description": "Printed flyer",
+     "quantity": 3,
+     "unit_price": 25,
+     "amount": 75
+    }
+   ]
+  }
+ },
+ {
+  "file": "048_scan_small.png",
+  "category": "scan_small",
+  "expected": {
+   "invoice_number": "BL-2024048",
+   "invoice_date": "2024-06-08",
+   "supplier_name": "Meghna Paper House",
+   "customer_name": "Wayne Logistics",
+   "subtotal": 5076.9,
+   "tax": 761.53,
+   "total": 5838.43,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "Office chair",
+     "quantity": 6,
+     "unit_price": 4.5,
+     "amount": 27.0
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 1,
+     "unit_price": 99.9,
+     "amount": 99.9
+    },
+    {
+     "description": "Toner cartridge",
+     "quantity": 3,
+     "unit_price": 1250,
+     "amount": 3750
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": 8,
+     "unit_price": 150,
+     "amount": 1200
+    }
+   ]
+  }
+ },
+ {
+  "file": "049_excel.xlsx",
+  "category": "excel",
+  "expected": {
+   "invoice_number": "BL-2024049",
+   "invoice_date": "2024-06-24",
+   "supplier_name": "Delta Print Works",
+   "customer_name": "Umbrella Retail",
+   "subtotal": 4819.5,
+   "tax": 240.98,
+   "total": 5060.48,
+   "currency": "EUR",
+   "line_items": [
+    {
+     "description": "A4 paper ream",
+     "quantity": 5,
+     "unit_price": 99.9,
+     "amount": 499.5
+    },
+    {
+     "description": "Office chair",
+     "quantity": 9,
+     "unit_price": 480,
+     "amount": 4320
+    }
+   ]
+  }
+ },
+ {
+  "file": "050_excel.xlsx",
+  "category": "excel",
+  "expected": {
+   "invoice_number": "BL-2024050",
+   "invoice_date": "2024-10-28",
+   "supplier_name": "Meghna Paper House",
+   "customer_name": "Initech Bangladesh",
+   "subtotal": 11820,
+   "tax": 1182.0,
+   "total": 13002.0,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "USB cable",
+     "quantity": 9,
+     "unit_price": 480,
+     "amount": 4320
+    },
+    {
+     "description": "Toner cartridge",
+     "quantity": 6,
+     "unit_price": 1250,
+     "amount": 7500
+    }
+   ]
+  }
+ },
+ {
+  "file": "051_excel.xlsx",
+  "category": "excel",
+  "expected": {
+   "invoice_number": "INV-2024051",
+   "invoice_date": "2024-10-31",
+   "supplier_name": "Kestrel Office Goods",
+   "customer_name": "Rupali Stores",
+   "subtotal": 3573.9,
+   "tax": 178.7,
+   "total": 3752.6,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "LED panel",
+     "quantity": 3,
+     "unit_price": 25,
+     "amount": 75
+    },
+    {
+     "description": "Office chair",
+     "quantity": 11,
+     "unit_price": 99.9,
+     "amount": 1098.9
+    },
+    {
+     "description": "Printed flyer",
+     "quantity": 5,
+     "unit_price": 480,
+     "amount": 2400
+    }
+   ]
+  }
+ },
+ {
+  "file": "052_excel.xlsx",
+  "category": "excel",
+  "expected": {
+   "invoice_number": "BL-2024052",
+   "invoice_date": "2024-01-14",
+   "supplier_name": "Blue River Textiles",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 50,
+   "tax": 7.5,
+   "total": 57.5,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "LED panel",
+     "quantity": 2,
+     "unit_price": 25,
+     "amount": 50
+    }
+   ]
+  }
+ },
+ {
+  "file": "053_excel.xlsx",
+  "category": "excel",
+  "expected": {
+   "invoice_number": "INV-2024053",
+   "invoice_date": "2024-07-07",
+   "supplier_name": "Sunrise Electronics Ltd",
+   "customer_name": "Globex Corporation",
+   "subtotal": 2722.8,
+   "tax": 272.28,
+   "total": 2995.08,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "Cotton roll",
+     "quantity": 2,
+     "unit_price": 12,
+     "amount": 24
+    },
+    {
+     "description": "A4 paper ream",
+     "quantity": 10,
+     "unit_price": 150,
+     "amount": 1500
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 12,
+     "unit_price": 99.9,
+     "amount": 1198.8
+    }
+   ]
+  }
+ },
+ {
+  "file": "054_excel.xlsx",
+  "category": "excel",
+  "expected": {
+   "invoice_number": "NW-2024054",
+   "invoice_date": "2024-09-15",
+   "supplier_name": "Orion Hardware Co",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 6936.0,
+   "tax": 693.6,
+   "total": 7629.6,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "Office chair",
+     "quantity": 5,
+     "unit_price": 1250,
+     "amount": 6250
+    },
+    {
+     "description": "Basmati rice bag",
+     "quantity": 8,
+     "unit_price": 4.5,
+     "amount": 36.0
+    },
+    {
+     "description": "Printed flyer",
+     "quantity": 4,
+     "unit_price": 150,
+     "amount": 600
+    },
+    {
+     "description": "A4 paper ream",
+     "quantity": 2,
+     "unit_price": 25,
+     "amount": 50
+    }
+   ]
+  }
+ },
+ {
+  "file": "055_excel.xlsx",
+  "category": "excel",
+  "expected": {
+   "invoice_number": "SR-2024055",
+   "invoice_date": "2025-02-02",
+   "supplier_name": "Sunrise Electronics Ltd",
+   "customer_name": "Rupali Stores",
+   "subtotal": 2500.8,
+   "tax": 250.08,
+   "total": 2750.88,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Steel bracket",
+     "quantity": 10,
+     "unit_price": 12,
+     "amount": 120
+    },
+    {
+     "description": "USB cable",
+     "quantity": 11,
+     "unit_price": 12,
+     "amount": 132
+    },
+    {
+     "description": "LED panel",
+     "quantity": 12,
+     "unit_price": 99.9,
+     "amount": 1198.8
+    },
+    {
+     "description": "Basmati rice bag",
+     "quantity": 7,
+     "unit_price": 150,
+     "amount": 1050
+    }
+   ]
+  }
+ },
+ {
+  "file": "056_excel.xlsx",
+  "category": "excel",
+  "expected": {
+   "invoice_number": "SR-2024056",
+   "invoice_date": "2025-01-26",
+   "supplier_name": "Padma Food Supplies",
+   "customer_name": "Globex Corporation",
+   "subtotal": 3688.8,
+   "tax": 184.44,
+   "total": 3873.24,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "Steel bracket",
+     "quantity": 3,
+     "unit_price": 480,
+     "amount": 1440
+    },
+    {
+     "description": "Office chair",
+     "quantity": 12,
+     "unit_price": 99.9,
+     "amount": 1198.8
+    },
+    {
+     "description": "Cotton roll",
+     "quantity": 7,
+     "unit_price": 150,
+     "amount": 1050
+    }
+   ]
+  }
+ },
+ {
+  "file": "057_csv.csv",
+  "category": "csv",
+  "expected": {
+   "invoice_number": "SR-2024057",
+   "invoice_date": "2025-06-03",
+   "supplier_name": "Delta Print Works",
+   "customer_name": "Globex Corporation",
+   "subtotal": 1071.0,
+   "tax": 160.65,
+   "total": 1231.65,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "USB cable",
+     "quantity": 6,
+     "unit_price": 99.9,
+     "amount": 599.4
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 6,
+     "unit_price": 12,
+     "amount": 72
+    },
+    {
+     "description": "Basmati rice bag",
+     "quantity": 4,
+     "unit_price": 99.9,
+     "amount": 399.6
+    }
+   ]
+  }
+ },
+ {
+  "file": "058_csv.csv",
+  "category": "csv",
+  "expected": {
+   "invoice_number": "INV-2024058",
+   "invoice_date": "2024-09-03",
+   "supplier_name": "Delta Print Works",
+   "customer_name": "Initech Bangladesh",
+   "subtotal": 449.7,
+   "tax": 44.97,
+   "total": 494.67,
+   "currency": "USD",
+   "line_items": [
+    {
+     "description": "USB cable",
+     "quantity": 6,
+     "unit_price": 25,
+     "amount": 150
+    },
+    {
+     "description": "A4 paper ream",
+     "quantity": 3,
+     "unit_price": 99.9,
+     "amount": 299.7
+    }
+   ]
+  }
+ },
+ {
+  "file": "059_csv.csv",
+  "category": "csv",
+  "expected": {
+   "invoice_number": "NW-2024059",
+   "invoice_date": "2025-05-07",
+   "supplier_name": "Padma Food Supplies",
+   "customer_name": "Umbrella Retail",
+   "subtotal": 5276.3,
+   "tax": 263.81,
+   "total": 5540.11,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "A4 paper ream",
+     "quantity": 2,
+     "unit_price": 99.9,
+     "amount": 199.8
+    },
+    {
+     "description": "Toner cartridge",
+     "quantity": 6,
+     "unit_price": 4.5,
+     "amount": 27.0
+    },
+    {
+     "description": "Basmati rice bag",
+     "quantity": 4,
+     "unit_price": 1250,
+     "amount": 5000
+    },
+    {
+     "description": "Office chair",
+     "quantity": 11,
+     "unit_price": 4.5,
+     "amount": 49.5
+    }
+   ]
+  }
+ },
+ {
+  "file": "060_csv.csv",
+  "category": "csv",
+  "expected": {
+   "invoice_number": "BL-2024060",
+   "invoice_date": "2025-06-12",
+   "supplier_name": "Sunrise Electronics Ltd",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 16490.4,
+   "tax": 1649.04,
+   "total": 18139.44,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Printed flyer",
+     "quantity": 7,
+     "unit_price": 1250,
+     "amount": 8750
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": 1,
+     "unit_price": 99.9,
+     "amount": 99.9
+    },
+    {
+     "description": "Toner cartridge",
+     "quantity": 9,
+     "unit_price": 4.5,
+     "amount": 40.5
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 5,
+     "unit_price": 1250,
+     "amount": 6250
+    },
+    {
+     "description": "Cotton roll",
+     "quantity": 9,
+     "unit_price": 150,
+     "amount": 1350
+    }
+   ]
+  }
+ },
+ {
+  "file": "061_csv.csv",
+  "category": "csv",
+  "expected": {
+   "invoice_number": "NW-2024061",
+   "invoice_date": "2025-02-19",
+   "supplier_name": "Delta Print Works",
+   "customer_name": "Globex Corporation",
+   "subtotal": 6517.0,
+   "tax": 325.85,
+   "total": 6842.85,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Printed flyer",
+     "quantity": 2,
+     "unit_price": 1250,
+     "amount": 2500
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 6,
+     "unit_price": 4.5,
+     "amount": 27.0
+    },
+    {
+     "description": "A4 paper ream",
+     "quantity": 8,
+     "unit_price": 480,
+     "amount": 3840
+    },
+    {
+     "description": "Toner cartridge",
+     "quantity": 6,
+     "unit_price": 25,
+     "amount": 150
+    }
+   ]
+  }
+ },
+ {
+  "file": "062_csv.csv",
+  "category": "csv",
+  "expected": {
+   "invoice_number": "NW-2024062",
+   "invoice_date": "2024-03-08",
+   "supplier_name": "Sunrise Electronics Ltd",
+   "customer_name": "Wayne Logistics",
+   "subtotal": 2649.0,
+   "tax": 264.9,
+   "total": 2913.9,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Office chair",
+     "quantity": 1,
+     "unit_price": 150,
+     "amount": 150
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 9,
+     "unit_price": 99.9,
+     "amount": 899.1
+    },
+    {
+     "description": "LED panel",
+     "quantity": 6,
+     "unit_price": 25,
+     "amount": 150
+    },
+    {
+     "description": "A4 paper ream",
+     "quantity": 1,
+     "unit_price": 99.9,
+     "amount": 99.9
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": 9,
+     "unit_price": 150,
+     "amount": 1350
+    }
+   ]
+  }
+ },
+ {
+  "file": "063_csv.csv",
+  "category": "csv",
+  "expected": {
+   "invoice_number": "INV-2024063",
+   "invoice_date": "2024-09-24",
+   "supplier_name": "Northwind Traders",
+   "customer_name": "Shapla Enterprise",
+   "subtotal": 300,
+   "tax": 30.0,
+   "total": 330.0,
+   "currency": "GBP",
+   "line_items": [
+    {
+     "description": "USB cable",
+     "quantity": 2,
+     "unit_price": 150,
+     "amount": 300
+    }
+   ]
+  }
+ },
+ {
+  "file": "064_csv.csv",
+  "category": "csv",
+  "expected": {
+   "invoice_number": "INV-2024064",
+   "invoice_date": "2025-02-01",
+   "supplier_name": "Kestrel Office Goods",
+   "customer_name": "Rupali Stores",
+   "subtotal": 11798.5,
+   "tax": 589.93,
+   "total": 12388.43,
+   "currency": "BDT",
+   "line_items": [
+    {
+     "description": "Toner cartridge",
+     "quantity": 10,
+     "unit_price": 4.5,
+     "amount": 45.0
+    },
+    {
+     "description": "Office chair",
+     "quantity": 3,
+     "unit_price": 4.5,
+     "amount": 13.5
+    },
+    {
+     "description": "Steel bracket",
+     "quantity": 8,
+     "unit_price": 1250,
+     "amount": 10000
+    },
+    {
+     "description": "Desk lamp",
+     "quantity": 12,
+     "unit_price": 25,
+     "amount": 300
+    },
+    {
+     "description": "Cotton roll",
+     "quantity": 3,
+     "unit_price": 480,
+     "amount": 1440
+    }
+   ]
+  }
+ },
+ {
+  "file": "broken_truncated.pdf",
+  "category": "broken",
+  "expected": null
+ },
+ {
+  "file": "broken_renamed.png",
+  "category": "broken",
+  "expected": null
+ },
+ {
+  "file": "broken_empty.csv",
+  "category": "broken",
+  "expected": null
+ },
+ {
+  "file": "broken_garbage.xlsx",
+  "category": "broken",
+  "expected": null
+ }
+]

@@ -215,3 +215,6 @@ input:focus-visible{outline-offset:0;border-color:var(--brand)}
 .modal h2{font-size:17px;margin:0}.modal-body{color:var(--muted);line-height:1.5}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px}
 @keyframes fade{from{opacity:0}}
+
+.hint progress{display:block;width:100%;margin-top:6px;accent-color:var(--brand)}
+.card>.fld{margin:0 0 12px}

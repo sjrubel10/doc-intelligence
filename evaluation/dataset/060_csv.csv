@@ -1,0 +1,15 @@
+INVOICE,,,
+Supplier: Sunrise Electronics Ltd,,,
+Invoice # BL-2024060,,,
+"Invoice Date: June 12, 2025",,,
+Buyer: Shapla Enterprise,,,
+Currency: BDT,,,
+Description,Qty,Unit price,Amount
+Printed flyer,7,"1,250.00","8,750.00"
+Steel bracket,1,99.90,99.90
+Toner cartridge,9,4.50,40.50
+Desk lamp,5,"1,250.00","6,250.00"
+Cotton roll,9,150.00,"1,350.00"
+,,Subtotal,"16,490.40"
+,,VAT,"1,649.04"
+,,Amount Payable,"18,139.44"
